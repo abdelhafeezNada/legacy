@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+<title>CONFIRMATION SERVICE</title>
+<link href="css/style_ar.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/variables.js"></script>
+<script type="text/javascript" src="js/servicesproperties.js"></script>
+<script type="text/javascript" src="js/main.js"></script>
+<script type="text/javascript">
+$(document).ready(function() {
+    kiosk.Init(PAGE_CONFIRM_SUBSERVICE);
+});
+function init(){
+    set_service_icon('confirm_subservice','ar');
+}
+</script>    
+</head>
+<body>
+<div id="container">
+    <div id="nav_info"><img id="type_icon" /></div>
+    <div id="nav_logo"><img src="images/logo_bee_ar.png"/></div>
+    <div class="title"><center>هل أنت من عشاق كرة القدم؟ </center></div>
+    <div id="content_8">
+        <div class="logo_fan"><img src="images/logo_fanclub_ar.png" /></div>
+        <div id="content_8_2">
+            خدمة  أورنج 11 11 لأخبار كرة القدم <br />
+            تقدم لك 10 أيام مجاناً من أخبار كرة القدم الحية!
+        </div>
+        <div id="content_8_3">
+            <center>
+                <img src="images/btn_skip_ar.png" onclick="kiosk.Call(CMD_NEXT, PAGE_CONFIRM_PAYMENT, -1)" style="padding-right:15px"/>
+                <img src="images/btn_receive_ar.png" onclick="kiosk.Call(CMD_NEXT, PAGE_INFO_SUBSERVICE, 1)" style="padding-left:15px"/>
+            </center>
+        </div>
+    </div>
+    <div id="nav_footer"></div>
+</div>
+</body>
+</html>

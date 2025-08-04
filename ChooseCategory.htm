@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+        <title> Choose Category</title>
+        <link href="css/style.css" rel="stylesheet" type="text/css"/>
+        <script type="text/javascript" src="js/jquery.min.js"></script>
+        <script type="text/javascript" src="js/variables.js"></script>
+        <script type="text/javascript" src="js/servicesproperties.js"></script>
+        <script type="text/javascript" src="js/main.js"></script>
+        <script type="text/javascript">
+            $(document).ready(function(){
+            kiosk.Init(PAGE_CHOOSE_PROVIDER);
+            //init();
+            });
+            function init(){
+                popup = document.getElementById("alert_bg");
+                //show_printer_status();
+            }
+	        /*function show_printer_status(){
+	        	if( printer_status == 0 
+	        	|| printer_status == 4 
+	        	){
+                    $("#alert_bg").hide();
+	        		//popup.style.display="none";
+	        	}else{
+                    $("#alert_bg").show();
+	        		//popup.style.display="block";                
+	        	}
+	        }
+	        function hide_printer_status(){
+	        	popup.style.display="none"; 
+	        }*/
+        </script>
+    </head>
+    <body>
+        <div id="container">
+            <div id="nav_logo"><img src="images/logo/basata_logo2.png"/></div>
+            <h1 class="welcome_text"><span class="basata_word">Basata</span>&nbsp; Self-help terminal</h1>
+            <h2 id="title">Service Categories</h2>
+            <div id="alert_bg"  style="display:none">
+                <div id="popup_1">
+                    <img class="alert_img" src="images/gen/alert.png"><br/><br/><br/>
+                    <div class="alert_msg_1">
+                        This Terminal is temporarily out of receipt, Sorry for any inconveniences. 
+                    </div>
+                    <!-- <img id="printer_alert" src="images/printer_alert.png"/> -->
+                    <div class="nav_center">
+                        <button type="button" class="ok nav_text_white" onclick="kiosk.Call(CMD_PREV, PAGE_TOUCH)">Ok</button>
+                    </div>
+                </div>
+            </div>
+            <div class="main_container" id="all_cat">
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, MOBILEBILLS)"><div class="center_icon"><img src="images/light_mood/mobilebill.png"/><br/>Mobile Bill Payment</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, INTERNET)"><div class="center_icon"><img src="images/light_mood/dsl.png"/><br/>DSL Bills</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, ONLINE_SERVICES)"><div class="center_icon"><img src="images/light_mood/onlineservices.png"/><br/>Online Services</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, ONLINE_GAMES)"><div class="center_icon"><img src="images/light_mood/onlinegames.png"/><br/>Online Games</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, LANDLINE)"><div class="center_icon"><img src="images/light_mood/landline.png"/><br/>Landline</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, MOBILE_EVOUCHER)"><div class="center_icon"><img src="images/light_mood/mobilevouchers.png"/><br/>Mobile E-vouchers</div></button>
+                <!-- <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/insurance.png"/><br/>Insurance</div></button> -->
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, UNIVERSITIES)"><div class="center_icon"><img src="images/light_mood/education.png"/><br/>Education</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, ELECTRICITY)"><div class="center_icon"><img src="images/light_mood/electricity.png"/><br/>Electricity Bills</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, TV)"><div class="center_icon"><img src="images/light_mood/tv.png"/><br/>TV</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, AIRLINES)"><div class="center_icon"><img src="images/light_mood/tourism.png"/><br/>Aviation & Tourism</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, DONATION )"><div class="center_icon"><img src="images/light_mood/donation.png"/><br/>Donations</div></button>
+                <!-- <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/stock.png"/><br/>Stock Exchange</div></button> -->
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, MOBILE)"><div class="center_icon"><img src="images/light_mood/mobilerecharge.png"/><br/>Mobile Recharge</div></button>
+                <!-- <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/tickets.png"/><br/>Tichets</div></button> -->
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, TRANSPORTATIONS)"><div class="center_icon"><img src="images/light_mood/transportation.png"/><br/>Transportation</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, MONTHLY_INSTALLMENT)"><div class="center_icon"><img src="images/light_mood/installment.png"/><br/>Installment</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, GAS)"><div class="center_icon"><img src="images/light_mood/gas.png"/><br/>Gas Bills</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, WATER)"><div class="center_icon"><img src="images/light_mood/water.png"/><br/>Water Companies</div></button>
+                <!-- <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/syndicates.png"/><br/>Syndicates</div></button>
+                <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/clubs.png"/><br/>Clubs</div></button>
+                <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/mortgage.png"/><br/>Mortgage Finance</div></button>
+                <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/ecommerce.png"/><br/>E-Commerce</div></button>
+                <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/dsl.png"/><br/>Governorates</div></button> -->
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, MICROFINANCE)"><div class="center_icon"><img src="images/light_mood/microfinance.png"/><br/>Micro Finance</div></button>
+                <!-- <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/international.png"/><br/>International Ser</div></button>
+                <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/government.png"/><br/>Governmental Ser</div></button>
+                <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/medical.png"/><br/>Medical Services</div></button>
+                <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/home.png"/><br/>Home Appliances</div></button> -->
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_TOUCH, ENGLISH);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, BEE_SERVICES);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_BEE_CARD);kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_BEE_CARD_SER_BEE_CARD)"><div class="center_icon"><img src="images/light_mood/basatacard.png"/><br/>Basata Card</div></button>
+            </div>
+            <div class="nav_home">
+                <button type="button" class="home nav_text" onclick="kiosk.Call(CMD_PREV, PAGE_TOUCH)"><img class="nav_img" src="images/nav/btn_home.png">&nbsp;&nbsp;&nbsp;&nbsp;Home page</button>
+            </div>
+        </div>
+    </body>
+</html>

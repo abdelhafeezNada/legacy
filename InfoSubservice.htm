@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+<title>INFO SERVICE FANCLUB</title>
+<link href="css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/variables.js"></script>
+<script type="text/javascript" src="js/servicesproperties.js"></script>
+<script type="text/javascript" src="js/main.js"></script>
+<script type="text/javascript">
+$(document).ready(function(){
+    kiosk.Init(PAGE_INFO_SUBSERVICE);
+});
+function init(){
+    set_service_icon('info_subservice','en');
+    //???set_cheque_logo();
+}
+</script>    
+</head>
+<body>
+<div id="container" >
+    <div id="nav_info"><img id="type_icon" /></div>
+    <div id="nav_logo"><img src="images/logo_bee.png"/></div>
+    <div id="content_9">
+        <span id="content_9_2" >
+            <strong>
+                You will receive a confirmation<br />
+                SMS when the service starts
+            </strong>
+        </span>
+        <div class="logo_fan"><img src="images/logo_fanclub.png" /></div>
+        <div id="content_9_3">
+            For more information<br />
+            dial <span class="orange3">#1111#</span> for free
+        </div>
+        <div id="content_9_4">
+            Thank you for using <span class="orange3">Orange 1111</span>!
+        </div>
+        <div id="print_receipt"><img src="images/btn_print_receipt.png" onclick="kiosk.Call(CMD_NEXT, PAGE_CONFIRM_PAYMENT, -1)"/></div>
+    </div>
+    <div id="nav_footer"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-type" content="text/html; charset=UTF-8"/>
+    <title>Payment is being processed</title>
+    <link href="css/style.css" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/variables.js"></script>
+    <script type="text/javascript" src="js/servicesproperties.js"></script>
+    <script type="text/javascript" src="js/main.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            kiosk.Init(PAGE_CONFIRM_PAYMENT);
+        });
+        function init() {
+            set_service_icon('payment_processing', 'en');
+        }
+    </script>
+    </head>
+    <body>
+        <div id="container_6">
+            <div id="nav_logo"><img src="images/logo/basata_logo2.png"/></div>
+            <h1 class="welcome_text"><span class="basata_word">Basata</span>&nbsp; Self-Service terminal</h1>
+            <div id="nav_status"><img id="type_icon" src="images/gen/logo_vodafone.png" /></div>
+            <div class="sel_ser">
+                <h2 id="type_icon_3">Service:</h2>
+            </div>
+            <div id="overlay">
+                <h2>Please wait your request is being process...</h2>
+                <img src="images/gen/processing_dual_ball.svg"/>
+                <!-- <div id="gear_yellow"><img style="height: 100px" src="images/gen/gear_yellow.svg" /></div>
+                <div id="gear_black"><img style="height: 100px" src="images/gen/gear_black.svg" /></div> -->
+            </div>
+        </div>
+    </body>
+</html>

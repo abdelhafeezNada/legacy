@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+        <title>Terminal is out of service</title>
+        <link href="css/style.css" rel="stylesheet" type="text/css" />
+        <script type="text/javascript" src="js/jquery.min.js"></script>
+        <script type="text/javascript" src="js/main.js"></script>
+        <script type="text/javascript">
+            $(document).ready(function() {
+               /*  document.getElementById("container").style.backgroundImage="url('images/bg_main.jpg')"; */
+            });
+        </script>
+    </head>
+    <body>
+        <div id="container" onclick="kiosk.Call(CMD_INIT_KIOSK);">
+            <div id="nav_logo"><img src="images/logo/basata_logo2.png"/></div>
+            <h1 class="welcome_text"><span class="basata_word">Basata</span>&nbsp; Self-Service terminal</h1>
+            <div id="content_1">
+                <h2>This Service is temporarily unavailable.<br/>Sorry for any inconveniences.</h2>
+                <img class="animate" src="images/gen/Oops_Error2.svg"/>
+            </div>
+        </div>
+    </body>
+</html>

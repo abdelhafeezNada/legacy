@@ -1,0 +1,250 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+<title>Light Encashment</title>
+<link href="css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<style type="text/css">
+    button.new {
+        background: #FDE500;
+        padding: 10px 15px;
+        color: #000;
+        font-size: 30px;
+        width: 200px;
+        -webkit-border-radius: 10px;
+        border-radius: 10px;
+        border: #000000 2px outset;
+    }
+    button.new:active{
+        background: #808080;
+        padding: 10px 13px;
+        color: #23282B;
+        font-size: 30px;
+        width: 200px;
+        -webkit-border-radius: 5px;
+        border-radius: 5px;
+    }
+    #filling_cassette{
+        font-size: 30px;
+        color: #000;
+        text-align: center;
+        background-color: #fff;
+    }
+    table { 
+        width: 40%; /* Ширина таблицы */
+        border: 2px outset black; /* Рамка вокруг таблицы */
+        border-collapse:collapse; /* Отображать только одинарные линии */
+        font-size:24px; 
+        color:#0A0A0A;
+        background-color:aliceblue;   
+    }
+    th { 
+        text-align: left; /* Выравнивание по левому краю */
+        background: #ccc; /* Цвет фона ячеек */
+        padding: 5px; /* Поля вокруг содержимого ячеек */
+        border: 1px solid black; /* Граница вокруг ячеек */
+    }
+    td { 
+        padding: 5px; /* Поля вокруг содержимого ячеек */
+        border: 1px solid black; /* Граница вокруг ячеек */
+    }
+    @media print{
+        #container{
+            display:none; 
+        }
+        #cheque{
+            display:block;
+            font-size:14px;
+            color:#000;
+        }
+        #cheque img{
+            display:block;
+            font-size:12px;
+        }
+    }
+    @media screen { 
+        #cheque{
+            display:none;
+        }
+    }
+
+</style>
+<script type="text/javascript">
+    $(document).ready(function(){
+        kiosk.Init(PAGE_LIGHT_ENCASHMENT);
+        //init();
+    });
+    var cassette_capacity = -1;
+    var cash_map = new Array();
+    var show_map = new Array();
+    var encashment_id = -1;
+    var tool_cheque_text = "";
+
+    function init(){
+        none_encashment = 1;
+        init_show_map();
+        fill_show_map(cash_map);
+        show_encashment_table();
+        fill_cassette_capacity();
+        //alert( "Cheque text: " + tool_cheque_text + "\n Encashment ID: " + encashment_id);
+    }
+    function replace_cheque_text(){
+        text_cash_info_in_cheque = "";
+        for( i = 0; i < show_map.length; i++){
+            banknote_nominal = show_map[i].nominal;
+            banknote_count = show_map[i].count;
+            text_cash_info_in_cheque = text_cash_info_in_cheque + "<br /> &nbsp;&nbsp;&nbsp;&nbsp;" + banknote_nominal + " EGP — " + banknote_count + ";";
+        }
+        text_cash_info_in_cheque = text_cash_info_in_cheque + "<br /> <b> Total count: " + total_count + "; <br /> Total cash: " + total_amount + " EGP; </b>";
+        str = tool_cheque_text;
+        str = str.replace("$id$", encashment_id);
+        str = str.replace("$cash_map$", text_cash_info_in_cheque);
+        tool_cheque_text = str;
+        //alert(tool_cheque_text);
+    }
+    function fill_cassette_capacity(){
+        field = $('#filling_cassette');
+        //cassette_capacity_in_percent = total_count / cassette_capacity * 100 ;
+        cassette_capacity_in_percent = Math.floor((total_count / cassette_capacity + .0000000000001) * 10000) / 100;
+        //alert(cassette_capacity_in_percent);
+        field.val(cassette_capacity_in_percent + "%");
+        if( cassette_capacity_in_percent >= 85 ){
+            field.css({backgroundColor: "#FF0000"})
+        }else if( cassette_capacity_in_percent >= 75 ){
+            field.css({backgroundColor: "#F4A460"})
+        }else if( cassette_capacity_in_percent >= 50 ){
+            field.css({backgroundColor: "#FFCC00"})
+        }
+        else{
+            field.css({backgroundColor: "#fff"})
+        }
+    }
+    function print_cheque(){
+        var logo_file_name = "";//"c:\\cefkiosk\\images\\cheque_Orange_logo.bmp";
+        var logo_file_name2 = "";//"c:\\cefkiosk\\images\\powered_by_bee.bmp";
+        
+        replace_cheque_text();
+
+        $('#chequeText').html(tool_cheque_text);
+        if( direction_rtl ){
+            $('#chequeText').attr('style','direction:rtl');
+        }else{
+            $('#chequeText').attr('style','direction:ltr');
+        }
+        
+        kiosk.Call( 
+            TOOL_PRINT_CHEQUE
+            , 'btnEncashment'
+            , $('#chequeText').html()
+            , $('#chequeText').css('font-family')
+            , $('#chequeText').css('font-size')
+            , $('#chequeText').css('line-height')
+            , $('#chequeText').css('letter-spacing')
+            , logo_file_name
+            , logo_file_name2
+        );
+    }
+    function done(event, entry_point){
+        switch( event ){
+            case TOOL_SUBMIT_ENCASHMENT:{
+                switch( entry_point ){
+                    case 'btnEncashment':{
+                        print_cheque();
+                        init_show_map();
+                        show_encashment_table();
+                        fill_cassette_capacity();
+                    }
+                }
+            }case TOOL_PRINT_CHEQUE:{
+                switch( entry_point ){
+                    case 'btnEncashment':{
+                        ;
+                    }
+                }
+            }
+        }
+    }
+    function cash(nominal, count){
+        this.nominal = nominal;
+        this.count = count;
+    }
+    function init_show_map(){
+        show_map = [ new cash(5,0)
+                   , new cash(10,0)
+                   , new cash(20,0)
+                   , new cash(50,0)
+                   , new cash(100,0)
+                   , new cash(200,0)
+                   ];
+    }
+    function fill_show_map(cash_map){
+        for( j = 0; j < cash_map.length; j++){
+            for( i = 0; i < show_map.length; i++){
+                if( show_map[i].nominal == cash_map[j].nominal){
+                    show_map[i].count = cash_map[j].count;
+                    break;
+                }
+            }
+        }
+    }
+    function show_encashment_table(){
+        text_cash_info = "";
+        total_count = 0;
+        total_amount = 0;
+        for( i = 0; i < show_map.length; i++){
+            banknote_nominal = show_map[i].nominal;
+            banknote_count = show_map[i].count;
+
+            text_cash_info = text_cash_info + "<tr align='center'><td>" + banknote_nominal + " EGP</td><td>" + banknote_count +"</td><td>" + banknote_nominal*banknote_count +" EGP </td></tr>";
+            total_count = total_count + banknote_count;
+            total_amount = total_amount + (banknote_nominal * banknote_count);
+            if(total_count > 0){
+                none_encashment = 0;
+            }
+        }
+        $("#cash_info_table").empty();
+        $("#cash_info_table").append("<table> <tr align='center'> <td> Nominal </td><td> Count </td> <td> Sum </td></tr> " + text_cash_info + " <tr align='center'><td> <b>Total:</b> </td><td> <b>" + total_count + "</b> </td><td> <b>" + total_amount + " EGP </b> </td></tr></table>");
+    }
+    function btnEncashment(){
+        alert("none_encashment = " + none_encashment + " ;")
+        if( none_encashment == 0 ){
+            if(confirm("Do you want to Encashment?")){
+                kiosk.Call(TOOL_SUBMIT_ENCASHMENT, 'btnEncashment');
+                none_encashment = 1;
+            }
+        }else{
+            //print_cheque();
+            alert("Encashment is not required. Please try again later.");
+        }
+    };
+</script>
+</head>
+<body>
+<div id="container">
+    <div id="content_7">
+        <center>
+            <strong>Encashment page:</strong><br />
+            <div id="encashment_details">
+                Information about accepted banknotes in the cassette:
+                <div id="cash_info_table">
+                tekshir;<br />
+                </div><br />
+                Filling the cassette in percent:<br />
+                <input type="text" disabled="true" id="filling_cassette" />
+            </div>
+            <br />
+            <button name="Encashment" class="new" onClick="btnEncashment()">Encashment</button>
+        </center>
+    <div style="padding-left: 150px;">
+        <br />
+        <button name="Main page" class="new" onClick="kiosk.Call(CMD_PREV, PAGE_TOUCH)" >Back to Main page</button></div>
+    </div>
+    <div id="footer"></div>
+</div>
+<div id="cheque">
+    <img id="cheque_logo" src="images/bee.png"/> <br />
+    <span id="chequeText"> </span>
+</div>
+</body>
+</html>

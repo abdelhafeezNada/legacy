@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+        <title>enter encashier pin code</title>
+        <link href="css/style.css" rel="stylesheet" type="text/css" />
+        <script type="text/javascript" src="js/jquery.min.js"></script>
+        <script type="text/javascript">
+            var ph_num;
+            var pincode = "";
+            function key(k){
+                ph_num = $("#phone").val();
+                if(ph_num == null)
+                    ph_num = "";
+                if(ph_num.length < 8){
+                    ph_num = ph_num + "*";
+                    pincode = pincode + k;
+                    $("#phone").val(ph_num);
+                }
+                if(ph_num.length >= 6)
+                    enableNext(1);
+            }
+            function cls(){
+                ph_num = "";
+                pincode = "";
+                $("#phone").val(ph_num);
+                enableNext(0);
+            }
+            function bksp(){
+                ph_num = $("#phone").val();
+                if(ph_num.length > 0){
+                    ph_num = ph_num.substr(0, ph_num.length - 1);
+                    pincode = pincode.substr(0, pincode.length - 1);
+                    $("#phone").val(ph_num);
+                }
+                if(ph_num.length < 6)
+                enableNext(0);
+            }
+            function enableNext(f){
+                next = document.getElementById("next");
+                if(f == 0)
+                    /* next.src = "images/none.png"; */
+                    $("#next").hide();
+                else
+                    /* next.src = "images/btn_next_yellow.png"; */
+                    $("#next").show();
+            }
+            function show_message(){
+                document.getElementById("alert_bg").style.display="block";
+            }
+        </script>
+    </head>
+    <body>
+        <div id="container">
+            <div id="nav_logo"><img src="images/logo/basata_logo2.png"/></div>
+            <div id="alert_bg" style="display:none" onclick="kiosk.Call(CMD_PREV, PAGE_TOUCH)">
+                <div id="popup_1">
+                    <img class="alert_img" src="images/gen/alert.png"><br/>
+                    <div class="alert_msg_2">
+                        <h2>PIN code is wrong!</h2>
+                    </div>
+                    <div class="nav_center">
+                        <button type="button" class="ok nav_text_white" onclick="kiosk.Call(CMD_PREV, PAGE_TOUCH)">Ok</button>
+                    </div>
+                </div>
+            </div>
+            <div id="content_2">
+                <div id="encashier">
+                    <h1>Please enter your service man <span class="alert_text">PIN</span> then "next"</h1>
+                </div>
+                <div class="halfleft">
+                    <img class="process_bar" src="images/gen/process_bar.png"/>
+                    <div class="step_1 faint_status">Cassette ID</div>
+                    <div class="step_2 faint_status">Document ID</div>
+                    <div class="step_3 faint_status">Encashment</div>
+                    <div id="input_no">
+                        <input id="phone" class="input_field" type="text"/>
+                        <div id="backspace" onclick="bksp()"><img src="images/gen/btn_backspace.png"/></div>
+                    </div>
+                    <h3 class="h_0">Enter your service man PIN:</h3>
+                    <div id="h_1" style="display:none"></div>
+                    <div id="h_2" style="display:none"></div>
+                    <div id="h_3" style="display:none"></div>
+                    <p class="note faint_text"><span class="alert_text">Attention!</span> The encashier is responsible for the incorrectly data entered.</p>
+                    <div class="watermark"><img src="images/gen/mark_darkmood.png"></div>
+                </div>
+                <div class="grid_keypad">
+                    <button type="button" id="key_1" onclick="key('1')" class="grid_key_num red">1</button>
+                    <button type="button" id="key_2" onclick="key('2')" class="grid_key_num red">2</button>
+                    <button type="button" id="key_3" onclick="key('3')" class="grid_key_num red">3</button>
+                    <button type="button" id="key_4" onclick="key('4')" class="grid_key_num red">4</button>
+                    <button type="button" id="key_5" onclick="key('5')" class="grid_key_num red">5</button>
+                    <button type="button" id="key_6" onclick="key('6')" class="grid_key_num red">6</button>
+                    <button type="button" id="key_7" onclick="key('7')" class="grid_key_num red">7</button>
+                    <button type="button" id="key_8" onclick="key('8')" class="grid_key_num red">8</button>
+                    <button type="button" id="key_9" onclick="key('9')" class="grid_key_num red">9</button>
+                    <button type="button" class="grid_key_blank"></button>
+                    <button type="button" id="key_0" onclick="key('0')" class="grid_key_num red">0</button>
+                    <button type="button" id="key_clear" onclick="cls()" class="grid_key_num"><img src="images/gen/red_bin.png"></button>
+                </div>
+                <div id="nav_buttons">
+                    <div class="nav_next">
+                        <button type="button" id="next" class="next nav_text" style="display: none;" onclick="if(ph_num.length >= 6) kiosk.Call(CMD_NEXT, PAGE_ENCASHIER_AUTHORISE, pincode)">Next&nbsp;&nbsp;<img class="nav_img_right" src="images/nav/btn_next.png"></button>
+                    </div>
+                    <div class="nav_back">
+                        <button type="button" id="prev" class="back nav_text" onclick="kiosk.Call(CMD_PREV, PAGE_TOUCH)"><img class="nav_img" src="images/nav/btn_back.png">Back</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Configuration page</title>
+<link rel="stylesheet" type="text/css" href="css/keyboard.css" />
+<script type="text/javascript" src="js/keyboard.js"></script>
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function(){
+        kiosk.Init(PAGE_CONFIG);
+        //init();
+    });
+    var login;
+    var password;
+    var interface_type;
+    var ba_com_port;
+    var wdg_com_port;
+    var cursor_state;
+    var owner;
+    var phone;
+    var ip_address;
+    var port;
+    var timeout;
+    var sock_timeout;
+    var threads_logging;
+    var report_period_min;
+    var address;
+    var modem_com_port;
+    var ussd_balance_pos;
+    var ussd_balance_command;
+    var default_sync_interval;
+    var wd_type;
+    var modem_reset_function;
+    var modem_reset_timeout_sec;
+    var modem_reset_cycle_sec;
+    var magic_number_0;
+
+    /* Currency */
+    var curr_arr = 'EGP;Egyptian pound;5;200;';
+    var old_curr = 'EGP';
+        /* Local variables */
+        var old_min = -1;
+        var old_max = -1;
+        var old_name = '';
+        var curr_num = 1;
+        var arr = new Array();
+        var count = 0;
+        var curr_ids   = new Array(count);
+        var curr_names = new Array(count);
+        var curr_mins  = new Array(count);
+        var curr_maxes = new Array(count);
+        var curr_sel_text = '';
+        var save_state = 0;
+        var ip_or_port_changed = 0;
+        var login_or_password_changed = 0;
+        /**/
+    var printer_type  = -1;
+    var paper_length  = -1;
+    var paper_printed = -1;
+    var paper_charged = -1;
+    var ba_type       = -1;
+    /* Light encashment */
+    var encashment_type     = -1;
+    var cassette_capacity   = -1;
+    var cheque_conf         = -1;//07.08.2018  0-offline; 1-online;
+
+function init(){
+    $('#login').val(login);
+    $('#ui').val(interface_type);
+    $('#ba_com').val(ba_com_port);
+    $('#wdg_com').val(wdg_com_port);
+    $('#wdg_type').val(wd_type);
+    $('#mouse_cursor').val(cursor_state);
+    $('#kiosk_owner').val(owner);
+    $('#phone_number').val(phone);
+    $('#ip').val(ip_address);
+    $('#port').val(port);
+    $('#page_timeout').val(timeout);
+    $('#socket_timeout').val(sock_timeout);
+    $('#treads_logging').val(threads_logging);
+    $('#treads_logging_period').val(report_period_min);
+    $('#modem_reset_function').val(modem_reset_function);
+    $('#modem_reset_timeout').val(modem_reset_timeout_sec);
+    $('#modem_reset_cycle').val(modem_reset_cycle_sec);
+    $('#kiosk_adress').val(address);
+    $('#magic_number_0').val(magic_number_0);
+    $('#modem_com_port').val(modem_com_port);
+    $('#ussd_balance_pos').val(ussd_balance_pos);
+    $('#ussd_balance_command').val(ussd_balance_command);
+    $('#default_sync_interval').val(default_sync_interval);
+    /* currency */
+    arr = curr_arr.split(';');
+    count = (arr.length-1)/4;
+
+    //alert('old_curr = "'+old_curr+'", curr_arr = "'+curr_arr+'", count = '+count);
+    
+    curr_sel_text = '<select id = "curr_sel" onchange="fun_change();">';
+    
+    for( var i = 0; i < count; i++ ) {
+        curr_ids[i]   = arr[i*4+0];
+        curr_names[i] = arr[i*4+1];
+        curr_mins[i]  = arr[i*4+2];
+        curr_maxes[i] = arr[i*4+3];
+        if( old_curr == curr_ids[i] ){
+            curr_num = i;
+            old_name = curr_names[i]
+            old_min  = curr_mins[i]
+            old_max  = curr_maxes[i]
+        }
+        curr_sel_text += '<option value="';
+        curr_sel_text += curr_ids[i];
+        curr_sel_text += '">';
+        curr_sel_text += curr_names[i];
+        curr_sel_text += '</option>';
+    }
+
+    curr_sel_text += '</select>';
+    
+    $('#curr_sel').replaceWith(curr_sel_text);
+
+    $('#curr_sel').val(curr_ids[curr_num]);
+    $('#curr_min').val(curr_mins[curr_num]);
+    $('#curr_max').val(curr_maxes[curr_num]);
+    /* new 25.07.2017 */
+    $('#printer_type').val(printer_type);
+    $('#paper_length').val(paper_length);
+    $('#paper_printed').val(paper_printed);
+    $('#paper_charged').val(paper_charged);
+    $('#ba_type').val(ba_type);
+    $('#curr_paper_length').text(paper_printed);
+    $('#start_paper_length').text(paper_charged);
+    $('#printer_com_port').val(printer_com_port);
+    /**/
+    /* new 16.01.2018 encashment lite */
+    $('#encashment_type').val(encashment_type);
+    $('#cassette_capacity').val(cassette_capacity);
+    /**/
+    // new 07.08.2018
+    $('#cheque_conf').val(cheque_conf);
+}
+function fun_change(){
+    for(var i=0; i< count; i++){
+        if(curr_ids[i]==$('#curr_sel').val())
+            curr_num=i;
+    }
+    $('#curr_min').val(curr_mins[curr_num]);
+    $('#curr_max').val(curr_maxes[curr_num]);
+};
+function save(){
+    ip_or_port_changed = 0;
+    login_or_password_changed = 0;
+    if( ip_address != $('#ip').val() || port != $('#port').val() ){
+        ip_or_port_changed = 1;
+        //alert("ip_or_port_changed = "+ ip_or_port_changed);
+    }
+    if( login != $('#login').val() || ($('#password').val() !='' && password != $('#password').val()) ){
+        login_or_password_changed = 1;
+        //alert("login_or_password_changed = "+login_or_password_changed);
+    }
+    login = $('#login').val();
+    if($('#password').val()!=''){
+        password = $('#password').val();
+    }
+    interface_type = $('#ui').val();
+    ba_com_port = $('#ba_com').val();
+    wdg_com_port = $('#wdg_com').val();
+    wd_type = $('#wdg_type').val();
+    cursor_state = $('#mouse_cursor').val();
+    owner = $('#kiosk_owner').val();
+    phone = $('#phone_number').val();
+    ip_address = $('#ip').val();
+    port = $('#port').val();
+    timeout = $('#page_timeout').val();
+    sock_timeout = $('#socket_timeout').val();
+    threads_logging = $('#treads_logging').val();
+    report_period_min = $('#treads_logging_period').val();
+    modem_reset_function = $('#modem_reset_function').val();
+    modem_reset_timeout_sec = $('#modem_reset_timeout').val();
+    modem_reset_cycle_sec = $('#modem_reset_cycle').val();
+    address = $('#kiosk_adress').val();
+    magic_number_0 = $('#magic_number_0').val();
+    modem_com_port = $('#modem_com_port').val();
+    ussd_balance_pos = $('#ussd_balance_pos').val();
+    ussd_balance_command = $('#ussd_balance_command').val();
+    default_sync_interval = $('#default_sync_interval').val();
+    /* changes 25.07.2017 */
+    ba_type = $('#ba_type').val();
+    printer_type = $('#printer_type').val();
+    printer_com_port = $('#printer_com_port').val();
+    paper_charged = $('#paper_charged').val();
+    paper_length = $('#paper_length').val();
+    /* end changes */
+    /* changes 16.01.2018 */
+    encashment_type = $('#encashment_type').val();
+    cassette_capacity = $('#cassette_capacity').val();
+    /* end changes */
+    cheque_conf = $('#cheque_conf').val();
+    if(password=='' || login==''){
+        alert("Password and login must be entered! Please enter.");
+    }else{
+        save_calls();
+    }    
+}
+function save_calls(){
+    if( password != ' ' ){
+        kiosk.Call( TOOL_SAVE_CONFIG, 'password', password );
+    }
+    kiosk.Call( TOOL_SAVE_CONFIG, 'login', login );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'interface_type', interface_type );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'ba_com_port', ba_com_port );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'wdg_com_port', wdg_com_port );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'wd_type', wd_type );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'cursor_state', cursor_state );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'owner', owner );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'phone', phone );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'ip_address', ip_address );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'port', port );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'timeout', timeout );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'sock_timeout', sock_timeout );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'threads_logging', threads_logging );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'report_period_min', report_period_min );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'modem_reset_function', modem_reset_function );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'modem_reset_timeout_sec', modem_reset_timeout_sec );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'modem_reset_cycle_sec', modem_reset_cycle_sec );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'address', address );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'magic_number_0', magic_number_0 );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'modem_com_port', modem_com_port );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'ussd_balance_pos', ussd_balance_pos );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'ussd_balance_command', ussd_balance_command );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'default_sync_interval', default_sync_interval );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'new_curr', curr_ids[curr_num] );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'new_min', curr_mins[curr_num] );
+    kiosk.Call( TOOL_SAVE_CONFIG, 'new_max', curr_maxes[curr_num] );
+    /* 25.07.2017 */
+        kiosk.Call( TOOL_SAVE_CONFIG, 'ba_type', ba_type );
+        kiosk.Call( TOOL_SAVE_CONFIG, 'printer_type', printer_type );
+        kiosk.Call( TOOL_SAVE_CONFIG, 'printer_com_port', printer_com_port );
+        kiosk.Call( TOOL_SAVE_CONFIG, 'paper_charged', paper_charged );
+        kiosk.Call( TOOL_SAVE_CONFIG, 'paper_length', paper_length );
+    /* end */
+    /* changes 16.01.2018 */
+        kiosk.Call( TOOL_SAVE_CONFIG, 'encashment_type', encashment_type );
+        kiosk.Call( TOOL_SAVE_CONFIG, 'cassette_capacity', cassette_capacity );
+    /* end changes */
+    /* changes 07.08.2018 */
+    kiosk.Call( TOOL_SAVE_CONFIG, 'cheque_conf', cheque_conf );
+    /* end changes*/
+    if( ip_or_port_changed ){
+        kiosk.Call( TOOL_SAVE_CONFIG, 'change_server_ip_or_port');
+        //alert("change_server_ip_or_port");
+    }
+    if( login_or_password_changed ){
+        kiosk.Call( TOOL_SAVE_CONFIG, 'change_login_or_password');
+        //alert("change_login_or_password");
+    }
+    kiosk.Call( TOOL_SAVE_CONFIG, 'save_to_local_database' );
+    /**/
+    //alert(curr_mins[curr_num] + ' - ' + curr_maxes[curr_num] );
+    old_curr = $('#curr_sel').val();
+    old_min  = $('#curr_min').val();
+    old_max  = $('#curr_max').val();
+    alert("Save completed");
+}
+function check_save(){
+    save_state=0;
+    if( !(
+        login == $('#login').val() 
+        && (($('#password').val() == '') || ($('#password').val() == password)) 
+        && ip_address == $('#ip').val()
+        && port == $('#port').val()
+        && interface_type == $('#ui').val()
+        && ba_com_port == $('#ba_com').val()
+        && wdg_com_port == $('#wdg_com').val()
+        && wd_type == $('#wdg_type').val()
+        && cursor_state == $('#mouse_cursor').val()
+        && owner == $('#kiosk_owner').val()
+        && phone == $('#phone_number').val()
+        && timeout == $('#page_timeout').val()
+        && sock_timeout == $('#socket_timeout').val()
+        && threads_logging == $('#treads_logging').val()
+        && report_period_min == $('#treads_logging_period').val()
+        && modem_reset_function == $('#modem_reset_function').val()
+        && modem_reset_timeout_sec == $('#modem_reset_timeout').val()
+        && modem_reset_cycle_sec == $('#modem_reset_cycle').val()
+        && address == $('#kiosk_adress').val()
+        && magic_number_0 == $('#magic_number_0').val()
+        && modem_com_port == $('#modem_com_port').val()
+        && ussd_balance_pos == $('#ussd_balance_pos').val()
+        && ussd_balance_command == $('#ussd_balance_command').val()
+        && default_sync_interval == $('#default_sync_interval').val()
+        && old_curr == $('#curr_sel').val()
+        && old_min  == $('#curr_min').val()
+        && old_max  == $('#curr_max').val()
+        && ba_type == $('#ba_type').val()
+        && printer_type == $('#printer_type').val()
+        && printer_com_port == $('#printer_com_port').val()
+        && paper_charged == $('#paper_charged').val() //muommoni top
+        && paper_length == $('#paper_length').val()
+        /* changes 16.01.2018 */
+            && encashment_type == $('#encashment_type').val()
+            && cassette_capacity == $('#cassette_capacity').val()
+        /* end changes */
+        /* changes 07.08.2018 */
+        && cheque_conf == $('#cheque_conf').val()
+        )){
+            save_state=1;
+        }
+}
+function exit_button(){
+    if(confirm("Do you want to exit?")){
+        check_save();
+        if(save_state){
+            if(confirm("Do you want to save settings, before exit?")){
+                save();
+                kiosk.Call(CMD_PREV, PAGE_TOUCH);
+            }else{
+                kiosk.Call(CMD_PREV, PAGE_TOUCH);
+            }
+        }else{
+            kiosk.Call(CMD_PREV, PAGE_TOUCH);
+        }
+    }
+};
+function CheckToNumber(input) {
+    input.value = input.value.replace(/[^\d]/g, '');
+    //input.value=input.value.replace(/[^\d\.]+/g,'');
+};
+function CheckToNumberCurr(input) {
+    input.value = input.value.replace(/[^\d]/g, '');
+    if(
+        curr_mins[curr_num]  != $('#curr_min').val()
+        ||
+        curr_maxes[curr_num] != $('#curr_max').val()
+    ){
+        curr_mins[curr_num]  = $('#curr_min').val();
+        curr_maxes[curr_num] = $('#curr_max').val();
+    }
+};
+function CheckToIp(input) {
+    input.value = input.value.replace(/[^\d\.]/g, '');
+};
+function set_paper_start_length(){
+    paper_charged = paper_printed;
+    $('#paper_charged').val(paper_charged);
+}
+</script>
+</head>
+<body style="height:100%; width:100%; margin: 0; overflow: hidden;">
+<table cellspacing="0" cellpadding="6" width="100%" border="0">
+    <tr>
+        <td width="317" valign="top" class="Name">Login:</td>
+        <td width="317"><input name="login" class="keyboardInput" id="login" size="24" maxlength="12" /></td>
+        <td width="317" class="Name">IP address:</td>
+        <td width="317"><input name="ip" class="keyboardInput" onkeypress = "CheckToIp(this)" onchange="CheckToIp(this)" id="ip" size="20" maxlength="16" /></td>
+    </tr>
+    <tr>
+        <td valign="top" class="Name">Password:</td>    
+        <td><input name="password" type="password" class="keyboardInput" id="password" size="24" maxlength="24" placeholder="********" /></td>
+        <td class="Name">Port:</td>
+        <td><input name="port" class="keyboardInput" id="port" size="20" maxlength="10" onkeypress = "CheckToNumber(this)" onchange="CheckToNumber(this)" /></td>
+    </tr>
+    <tr><td></td></tr>
+    <tr>
+        <td valign="top" class="Name">Interface type:</td>
+        <td>
+            <select name="ui" id="ui">
+                <option value="0">Choose interface type</option>
+                <option value="1">Mobinil exclusive</option>
+                <option value="2">BEE interface</option>
+                <option value="3">SST interface</option>
+            </select>
+        </td>
+        <td class="Name">Page timeout (sec):</td>
+        <td><input name="page_timeout" class="keyboardInput" id="page_timeout" size="20" maxlength="10" onkeypress = "CheckToNumber(this)" onchange="CheckToNumber(this)" /></td>
+    </tr>
+    <tr>
+        <td valign="top" class="Name">Bill Acceptor:</td>
+        <td>&nbsp;</td>
+        <td class="Name">Socket timeout (sec):</td>
+        <td><input name="socket_timeout" class="keyboardInput" id="socket_timeout" size="20" maxlength="10" onkeypress = "CheckToNumber(this)" onchange="CheckToNumber(this)" /></td>
+    </tr>
+    <tr>
+        <td valign="top" class="name_2">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BA typ:
+          <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Com port:</p>
+          <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Cassette capacity:</p></td>
+        <td>
+            <p>
+               <select name="ba_type" id="ba_type">
+                <option value="0">Choose BA type</option>
+                <option value="1">MEI Cashflow</option>
+                <option value="2">CashCode One Bill Validator</option>
+                <option value="3">CashCode MSM</option>
+                </select>
+            </p>
+            <p>
+                <select name="ba" id="ba_com">
+                    <option value="0">Choose BA com port</option>
+                    <script>
+                        for (var i=1; i<=30; i++) {
+                            document.write('<option value="' + i + '">COM' + i + '</option>');
+                        };
+                    </script>
+                </select>
+            </p>
+            <p>
+                <select name="cassette capacity" id="cassette_capacity">
+                    <option value="0">Choose cassette capacity</option>
+                    <script>
+                        for (var i=100; i<=1500; i++) {
+                            if (i % 100 == 0) {
+                                document.write('<option value="' + i + '">' + i + '</option>');
+                            }
+                        };
+                    </script>
+                </select>
+            </p>
+        </td>
+        <td class="Name"><p>Treads logging:</p>
+        <p>Treads logging period (min):</p>
+        <p>Encashment type</p></td>
+        <td>
+            <p>
+              <select name="Treads logging" id="treads_logging">
+                <option value="0">Disabled</option>
+                <option value="1">Enabled</option>
+              </select>
+              <!-- <input name="treads_logging" class="keyboardInput" id="treads_logging" size="20" maxlength="1" onkeypress = "CheckToNumber(this)" onchange="CheckToNumber(this)" /> -->
+            </p>
+            <p>
+                <input name="treads_logging_period" class="keyboardInput" id="treads_logging_period" size="20" maxlength="10" onkeypress = "CheckToNumber(this)" onchange="CheckToNumber(this)" />
+            </p>
+            <p>
+                <select name="encashment type" id="encashment_type">
+                    <option value="1">Standart Encashment</option>
+                    <option value="2">Light Encashment</option>
+                </select>
+            </p>
+        </td>
+    </tr>
+    <tr>
+        <td valign="top" class="Name">Watchdog:</td>
+        <td>&nbsp;</td>
+        <td class="Name">Encashier's magicnumber:</td>
+        <td><input name="magic_number_0" class="keyboardInput" id="magic_number_0" size="20" maxlength="11" onkeypress = "CheckToNumber(this)" onchange="CheckToNumber(this)" /></td>
+    </tr>
+    <tr>
+        <td valign="top" class="name_2">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Type:</td>
+        <td><select name="wdg_type" id="wdg_type">
+          <option value="0">Watchdog not used</option>
+          <option value="1">Old watchdog</option>
+          <option value="2">New watchdog</option>
+        </select></td>
+        <td class="Name">GPRS modem reset function:</td>
+        <td>
+            <select name="modem_reset_function" id="modem_reset_function">
+                <option value="0">Disable</option>
+                <option value="1">Enable</option>
+            </select>
+        </td>
+    </tr>
+    <tr>
+        <td valign="top" class="name_2"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Com port:</td>
+        <td><select name="wdg_com" id="wdg_com">
+          <option value="0">Choose Watchdog com port</option>
+              <script>
+                    for (var i=1; i<=30; i++) {
+                        document.write('<option value="' + i + '">COM' + i + '</option>');
+                    };
+                </script>
+            </select>
+        </td>
+        <td class="name_2">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reset timeout (sec):</td>
+        <td><input name="modem_reset_timeout" class="keyboardInput" id="modem_reset_timeout" size="20" maxlength="10" onkeypress = "CheckToNumber(this)" onchange="CheckToNumber(this)" /></td>
+    </tr>
+    <tr>
+      <td valign="top" class="Name">Modem:</td>
+      <td>&nbsp;</td>
+      <td class="name_2">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reset cycle (sec):</td>
+      <td><input name="modem_reset_cycle" class="keyboardInput" id="modem_reset_cycle" size="20" maxlength="10" onkeypress = "CheckToNumber(this)" onchange="CheckToNumber(this)" /></td>
+    </tr>
+    <tr>
+        <td valign="top" class="Name"><span class="name_2">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Com port:</span></td>
+        <td><select name="modem_com_port" id="modem_com_port">
+            <option value="0">Choose Modem com port</option>
+            <script>
+                for (var i=1; i<=30; i++) {
+                    document.write('<option value="' + i + '">COM' + i + '</option>');
+                };
+            </script>
+        </select></td>
+        <td class="name_2"><span class="Name">Mouse cursor:</span></td>
+        <td><select name="mouse_cursor" id="mouse_cursor">
+          <option value="0">Disable</option>
+          <option value="1">Enable</option>
+        </select></td>
+    </tr>
+    <tr>
+      <td valign="top" class="Name"><span class="name_2">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;USSD command:</span></td>
+      <td><input name="ussd_balance_command" class="keyboardInput" id="ussd_balance_command" size="20" maxlength="10" /></td>
+      <td class="Name">Default sync interval</td>
+      <td><input name="default_sync_interval" class="keyboardInput" id="default_sync_interval" size="20" maxlength="3" onkeypress = "CheckToNumber(this)" onchange="CheckToNumber(this)" /></td>
+    </tr>
+    <tr>
+        <td valign="top" class="Name"><span class="name_2">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;First number of balance in the reply:</span></td>
+        <td><input name="ussd_balance_pos" class="keyboardInput" id="ussd_balance_pos" size="20" maxlength="10" onkeypress = "CheckToNumber(this)" onchange="CheckToNumber(this)" /></td>
+        <td class="Name">Currency:</td>
+        <td>
+            <div id = "curr_sel"></div>
+        </td>
+    </tr>
+    <tr>
+        <td valign="top" class="Name">Kiosk address:</td>
+        <td><textarea name="kiosk_adress" cols="32" rows="5" class="keyboardInput" id="kiosk_adress"></textarea></td>
+        <td class="Name"><p>Kiosk owner: </p>
+        <p>Phone number:</p></td>
+        <td>
+            <input name="kiosk_owner" class="keyboardInput" id="kiosk_owner" size="20" maxlength="20" /><br /><br />
+            <input name="phone_number" class="keyboardInput" id="phone_number" size="20" maxlength="11" onkeypress = "CheckToNumber(this)" onchange="CheckToNumber(this)" />
+        </td>
+    </tr>
+    <tr>
+        <td class="Name">Printer:</td>
+        <td>Current: <span id="curr_paper_length"></span> sm; Started: <span id="start_paper_length"></span> sm;</td><!-- Shu erni to'g'irlash kere -->
+        <td class="Name">Receipt templates:</td>
+        <td><select name="cheque_conf" id="cheque_conf">
+          <option value="0">Offline templates</option>
+          <option value="1">Online templates</option>
+        </select></td>
+    </tr>
+    <tr>
+        <td class="Name">
+        <p class="name_2"> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Type:</p>
+        <p class="name_2">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Com port:</p>
+        <p class="name_2">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Paper length (sm):</p>
+        <p class="name_2">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Paper charged (sm):</p></td>
+        <td>
+            <p><select name="printer_type" id="printer_type">
+                <option value="0">Printer not used</option>
+                <option value="1">Custom TG2480H</option>
+                <option value="2">Cashino MP-532</option>
+                <option value="3">Custom VKP80 II</option>
+            </select></p>
+            <p><select name="printer_com_port" id="printer_com_port">
+                <option value="0">Choose Printer com port</option>
+                <script>
+                    for (var i=1; i<=30; i++) {
+                        document.write('<option value="' + i + '">COM' + i + '</option>');
+                    };
+                </script>
+            </select></p>
+            <p><input name="paper_length" class="keyboardInput" id="paper_length" size="20" maxlength="10" onkeypress = "CheckToNumber(this)" onchange="CheckToNumber(this)" /></p>
+            <p>
+                <input name="paper_charged" disabled="disabled" id="paper_charged" size="20" maxlength="10" onkeypress = "CheckToNumber(this)" onchange="CheckToNumber(this)" />
+                <input id="sbt5" value="Set" type="submit" onclick="set_paper_start_length()" />
+            </p>
+        </td>
+        <td class="Name">Min-Max value for <br /> accept on Bill acceptor:</td>
+        <td>
+            from: <input name="curr_min" class="keyboardInput" id="curr_min" size="12" maxlengsth="10" onkeypress = "CheckToNumberCurr(this)" onchange="CheckToNumberCurr(this)" /><br />
+            to: &nbsp;&nbsp;&nbsp;  <input name="curr_max" class="keyboardInput" id="curr_max" size="12" maxlength="10" onkeypress = "CheckToNumberCurr(this)" onchange="CheckToNumberCurr(this)" />
+        </td>
+    </tr>
+    <tr>
+      <td valign="top">&nbsp;</td>
+      <td><input id="sbt3" value="Save" type="submit" onclick="save()" /></td>
+      <td><input id="sbt4" value="Exit" type="submit" onclick="exit_button()" /></td>
+      <td>&nbsp;</td>
+    </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-type" content="text/html; charset=UTF-8"/>
+        <title>Check phone number</title>
+        <link href="css/style_ar.css" rel="stylesheet" type="text/css"/>
+        <script type="text/javascript" src="js/jquery.min.js"></script>
+        <script type="text/javascript" src="js/variables.js"></script>
+        <script type="text/javascript" src="js/servicesproperties.js"></script>
+        <script type="text/javascript" src="js/main.js"></script>
+        <script type="text/javascript">
+            $(document).ready(function(){
+                kiosk.Init(PAGE_CHECK_PHONE_NUMBER);
+            });
+            function init(){
+                set_service_icon('check_phone','ar');
+            }
+            function show_message(){
+                /* alert(
+            		"service_status = " + service_status + ";\n" + 
+            		"check_client_id_err_code = " + check_client_id_err_code + ";\n" + 
+            		"check_client_id_err_descr = " + check_client_id_err_descr + ";\n"		
+            	); */
+                var go = 1;
+                    error = 0;
+                document.getElementById("alert_bg").style.display="block";
+                if( service_status ){
+                    document.getElementById("msg2").style.display="block";
+                    go = 0;
+                } else if( check_client_id_err_code == "CLIENT_ID_ERROR" ){
+                    document.getElementById("msg1").style.display="block";
+                    go = 0;
+                } else if(check_client_id_err_code != ''){
+                    document.getElementById("msg1").style.display="block";
+                    $("#provider_response_text").text(check_client_id_err_descr);
+                    go = 0;
+                } else if( service_status == 0 && due_amount == 0 && ( 
+            		service_id == PROV_WE_LANDLINE_SER_BILL_PAYMENT 
+            		|| service_id == PROV_VODAFONE_BILLS_SER_PAYMENT 
+            		|| service_id == PROV_SHAHRY_SER_SHAHRY_PAYMENT  )){
+                    document.getElementById("msg3").style.display="block";
+                    go = 0;
+                } else if( service_status == 0 && due_amount == 0 && service_id == PROV_ETISALAT_BILLS_SER_BILL_PAYMENT && overpayment_status == 0 ){
+                    document.getElementById("msg4").style.display="block";
+                    go = 0;
+                }/**else if( service_status == 0 && due_amount <= 5 && service_id == PROV_WE_HOME_INTERNET_SER_BILL_PAYMENT && overpayment_status == 1 ){
+                    document.getElementById("msg5").style.display="block";
+                    go = 0;
+                } /**/
+                if( go ){
+                  if( error )
+                    kiosk.Call( CMD_NEXT, PAGE_ERROR );
+                  else
+                    kiosk.Call( CMD_PREV, PAGE_GET_BANKNOTES );
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <div id="container_6">
+            <div id="nav_logo"><img src="images/logo/basata_logo2.png"/></div>
+            <h1 class="welcome_text"><span class="basata_word">بساطة</span>&nbsp; ماكينة الدفع الذاتي</h1>
+            <div id="nav_status"><img id="type_icon" src="images/gen/logo_vodafone.png" /></div>
+            <div class="sel_ser">
+                <h2 id="type_icon_3">الخدمة:</h2>
+            </div>
+            <div id="alert_bg" align="center" style="display:none">
+                <div id="popup_1">
+                    <div id="msg1" style="display:none">
+                        <img class="alert_img" src="images/gen/alert.png"><br/>
+                           <div class="alert_msg_1">
+                            <span id="provider_response_text"></span><br />
+                            لا يمكن إتمام العملية لهذا الرقم.<br />
+                            للإستفسار يرجى الإتصال بخدمة العملاء 16233 <br />
+                        </div>
+                        <div class="nav_center">
+                            <button type="button" class="ok nav_text" onclick="kiosk.Call(CMD_PREV, PAGE_ENTER_PHONE);">Ok&nbsp;</button>
+                        </div>
+                    </div>
+                    <div id="msg2" style="display:none">
+                        <img class="alert_img" src="images/gen/alert.png"><br/>
+                        <div class="alert_msg_1">
+                            هذه الخدمة غير متاحة بشكل مؤقت، نأسف للإزعاج.
+                        </div>
+                        <div class="nav_center">
+                            <button type="button" class="ok nav_text" onclick="kiosk.Call(CMD_TOUCH, ENGLISH);">Ok&nbsp;</button>
+                        </div>
+                    </div>
+                    <div id="msg3" style="display:none">
+                        <img class="alert_img" src="images/gen/alert.png"><br/>
+                        <div class="alert_msg_1">
+                            <br>
+                            ليس لديك فاتورة مستحقة.
+                        </div>
+                        <div class="nav_center">
+                            <button type="button" class="ok nav_text" onclick="kiosk.Call(CMD_TOUCH, ENGLISH);">Ok&nbsp;</button>
+                        </div>
+                    </div>
+                    <div id="msg4" style="display:none">
+                        <img class="alert_img" src="images/gen/alert.png"><br/>
+                        <div class="alert_msg_1">
+                            ليس لديك فاتورة مستحقة <br />
+                            هل تريد أستخدام خدمة أتصالات للشحن على الهوا ؟ <br />
+                            بالضغط على "لا" سوف تستكمل عملية الدفع فى خدمة أتصالات دفع فواتير.<br />
+                            <div class="nav_center_1">
+                                <button type="button" class="confirm nav_text" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, ETISALAT_RECHARGE)">yes&nbsp;</button>
+                            </div>
+                            <div class="nav_center_2">
+                                <button type="button" class="no nav_text" onclick="kiosk.Call(CMD_PREV, PAGE_GET_BANKNOTES)">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;no</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="msg5" style="display:none">
+                        <img class="alert_img" src="images/gen/alert.png"><br/>
+                        <div class="alert_msg_1">
+                            الرجاء معاودة المحاولة في وقت لاحق.<br> المبلغ المستحق لديك منخفض للغاية ، ولا يمكنك الدفع في الوقت الحالي.
+                        </div>
+                        <div class="nav_center">
+                            <button type="button" class="ok nav_text" onclick="kiosk.Call(CMD_TOUCH, ENGLISH);">Ok&nbsp;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="content_1">
+                <div id="overlay">
+                <h2> انتظر من فضلك طلبك قيد التنفيذ </h2><br/>
+                <!-- برجاء الانتظار طلبك قيد التنفيذ.... -->
+                 <img src="images/gen/processing_dual_ball.svg" /><br />
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+        <title> Choose Category ar</title>
+        <link href="css/style_ar.css" rel="stylesheet" type="text/css"/>
+        <script type="text/javascript" src="js/jquery.min.js"></script>
+        <script type="text/javascript" src="js/variables.js"></script>
+        <script type="text/javascript" src="js/servicesproperties.js"></script>
+        <script type="text/javascript" src="js/main.js"></script>
+        <script type="text/javascript">
+            $(document).ready(function(){
+            kiosk.Init(PAGE_CHOOSE_PROVIDER);
+            //init();
+            });
+            function init(){
+                popup = document.getElementById("alert_bg");
+                //show_printer_status();
+            }
+	        /*function show_printer_status(){
+	        	if( printer_status == 0 
+	        	|| printer_status == 4 
+	        	){
+                    $("#alert_bg").hide();
+	        		//popup.style.display="none";
+	        	}else{
+                    $("#alert_bg").show();
+	        		//popup.style.display="block";                
+	        	}
+	        }
+	        function hide_printer_status(){
+	        	popup.style.display="none"; 
+	        }*/
+        </script>
+    </head>
+    <body>
+        <div id="container">
+            <div id="nav_logo"><img src="images/logo/basata_logo2.png"/></div>
+            <h1 class="welcome_text"><span class="basata_word">بساطة</span>&nbsp; ماكينة الدفع الذاتي</h1>
+            <h2 id="title">فئات الخدمة</h2>
+            <div id="alert_bg"  style="display:none">
+                <div id="popup_1">
+                    <img class="alert_img" src="images/gen/alert.png"><br/><br/><br/>
+                    <div class="alert_msg_1">
+                        لا يمكن طباعة إيصال فى الوقت الحالي، نأسف للإزعاج
+                    </div>
+                    <!-- <img id="printer_alert" src="images/printer_alert.png"/> -->
+                    <div class="nav_center">
+                        <button type="button" class="ok nav_text_white" onclick="kiosk.Call(CMD_PREV, PAGE_TOUCH)">Ok</button>
+                    </div>
+                </div>
+            </div>
+            <div class="main_container">
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, MOBILEBILLS)"><div class="center_icon"><img src="images/light_mood/mobilebill.png"/><br/>دفع فواتير موبايل</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, INTERNET)"><div class="center_icon"><img src="images/light_mood/dsl.png"/><br/>فواتير الانترنت</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, ONLINE_SERVICES)"><div class="center_icon"><img src="images/light_mood/onlineservices.png"/><br/>خدمات اون لاين</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, ONLINE_GAMES)"><div class="center_icon"><img src="images/light_mood/onlinegames.png"/><br/>العاب اون لاين</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, LANDLINE)"><div class="center_icon"><img src="images/light_mood/landline.png"/><br/>فواتير الارضي</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, MOBILE_EVOUCHER)"><div class="center_icon"><img src="images/light_mood/mobilevouchers.png"/><br/>كروت شحن موبايل</div></button>
+                <!-- <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/insurance.png"/><br/>تأمين</div></button> -->
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, UNIVERSITIES)"><div class="center_icon"><img src="images/light_mood/education.png"/><br/>تعليم</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, ELECTRICITY)"><div class="center_icon"><img src="images/light_mood/electricity.png"/><br/>فواتير كهرباء</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, TV)"><div class="center_icon"><img src="images/light_mood/tv.png"/><br/>تليفزيون </div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, AIRLINES)"><div class="center_icon"><img src="images/light_mood/tourism.png"/><br/>تذاكر الطيران وسياحة</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, DONATION )"><div class="center_icon"><img src="images/light_mood/donation.png"/><br/>تبرعات</div></button>
+                <!-- <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/stock.png"/><br/>بورصة</div></button> -->
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, MOBILE)"><div class="center_icon"><img src="images/light_mood/mobilerecharge.png"/><br/>شحن رصيد موبايل</div></button>
+                <!-- <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/tickets.png"/><br/>تذاكر </div></button> -->
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, TRANSPORTATIONS)"><div class="center_icon"><img src="images/light_mood/transportation.png"/><br/>وسائل النقل</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, MONTHLY_INSTALLMENT)"><div class="center_icon"><img src="images/light_mood/installment.png"/><br/>اقساط شهرية</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, GAS)"><div class="center_icon"><img src="images/light_mood/gas.png"/><br/>فواتير غاز</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, WATER)"><div class="center_icon"><img src="images/light_mood/water.png"/><br/>شركات المياة</div></button>
+                <!-- <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/syndicates.png"/><br/>نقابات</div></button>
+                <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/clubs.png"/><br/>نوادي</div></button>
+                <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/mortgage.png"/><br/>تمويل عقاري</div></button>
+                <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/ecommerce.png"/><br/>تجارة اليكترونية</div></button>
+                <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/dsl.png"/><br/>البوابة الحكومية</div></button> -->
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, MICROFINANCE)"><div class="center_icon"><img src="images/light_mood/microfinance.png"/><br/> تمويل متناهي الصغر </div></button>
+                <!-- <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/international.png"/><br/>خدمات دولية</div></button>
+                <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/government.png"/><br/>خدمات حكومية</div></button>
+                <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/medical.png"/><br/>خدمات طبية</div></button>
+                <button type="button" class="main_item black"><div class="center_icon"><img src="images/light_mood/home.png"/><br/>أجهزة منزلية</div></button> -->
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_TOUCH, ENGLISH);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, BEE_SERVICES);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_BEE_CARD);kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_BEE_CARD_SER_BEE_CARD)"><div class="center_icon"><img src="images/light_mood/basatacard.png"/><br/>كارت بساطة</div></button>
+            </div>
+            <!-- <div class="main_container">
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, ELECTRICITY)"><div class="center_icon"><img src="images/light_mood/electricity.png"/><br/>فواتير كهرباء</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, GAS)"><div class="center_icon"><img src="images/light_mood/gas.png"/><br/>فواتير غاز</div></button>
+                <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, WATER)"><div class="center_icon"><img src="images/light_mood/water.png"/><br/>شركات المياة</div></button>
+            </div> -->
+            <div class="nav_home">
+                <button type="button" class="home nav_text" onclick="kiosk.Call(CMD_PREV, PAGE_TOUCH)"><img class="nav_img" src="images/nav/btn_home.png">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;الصفحة الرئيسية</button>
+            </div>
+        </div>
+    </body>
+</html>

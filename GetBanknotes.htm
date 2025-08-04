@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+        <title>Please insert banknotes one by one</title>
+        <link href="css/style.css" rel="stylesheet" type="text/css"/>
+        <script type="text/javascript" src="js/jquery.min.js"></script>
+        <script type="text/javascript" src="js/variables_payment.js"></script>
+        <script type="text/javascript" src="js/variables.js"></script>
+        <script type="text/javascript" src="js/servicesproperties.js"></script>
+        <script type="text/javascript" src="js/main.js"></script>
+        <script type="text/javascript">
+            $(document).ready(function() {
+            kiosk.Init(PAGE_GET_BANKNOTES, 0); //Yoqish esdan chiqmasin
+            //init(); show_message();
+        });
+        var card_payment_status = false;
+        var service_fee = -1;
+		cls();
+        function paymentMethod(){
+            if (has_pos){
+                $("#pos").show();
+            } else{
+                $("#pos").hide();
+            }if (has_basatacard){
+                $("#basatacard").show();
+            } else{
+                $("#basatacard").hide();
+                $("#add_beecard").hide();
+            }if (has_cash){
+                $("#cash").show();
+            } else{
+                $("#cash").hide();
+            }
+        }
+        function init() {
+            /* document.getElementById("container").style.backgroundImage="url('images/bg_main.jpg')"; */
+            btn_next("choose_payment_method");
+            paymentMethod();
+            //set_service_icon('get_banknotes', 'en');
+            enablePrev(1);
+            enableNext(0);
+            $("#inserted_amount").text(full_inserted_amount);
+            $("#purchase_amount").text(purchase_amount);
+            kiosk.Call(TOOL_SUBMIT_EVOUCHER, 'init', '');//tool,event,ev_id yoqish esdan chiqmasin
+        }
+        function service_charge() {
+            if (comms.length == 1 && comms[0].value == 0) { //no service charge
+                $("#total_amount_value_field").hide();
+                $("#purchase_amount_value_field").show();
+                $("#btn_question_mark_2").hide();
+                if (min_amount != max_amount) { // 9-2-2019
+                    total_due_amount = due_amount;
+                } else {
+                    total_due_amount = min_amount;
+                }
+            } else { // service has a service charge
+                $("#service_charge_value_field").show();
+                $("#purchase_amount_value_field").show();
+                $("#service_charge_value").text(service_charge_value_in_amount);
+                //pop up for service charge info:
+                new_sc_range_list();
+                if (service_id == PROV_ORANGE_RECHARGE_SER_RECHARGE || service_id == PROV_ETISALAT_RECHARGE_SER_RECHARGE || service_id ==               PROV_VODAFONE_RECHARGE_SER_RECHARGE || service_id == PROV_VODAFONE_ADSL_SER_RECHARGE) {
+                    $("#sc_is_amount").empty().text("VAT:").show();
+                    service_charge_in_popup = "<div class='alert_msg_2_3'><strong>" + service_name + " Purchase Amount:</strong><br /><span style=' font-size:22px;'><br /><b>Applying VAT:</b><br />According to VAT-Law (Value Added Tax), the table shows the given Credit in case of charging the credit by different amounts.<br/>Note that the machine doesn't accept cash less than five Egyptian pound.<br/>So the change amount will be as Basata Card.</span></div>";
+                    //$("#service_charge_table").empty().append ("<br /><table id='t01'><tr:nth-clid><th><b> VAT is 42.86% for all amounts</b></th></tr></table>");
+                } else {
+                    $("#total_amount").empty().append(total_due_amount + "<span style='font-size:30px'>EGP</span>");
+                    $("#sc_is_amount").empty().text("Service charge").show(); //update 9-2-2019
+                    service_charge_in_popup = "<div class='alert_msg_2' align='left'><br /><b>" + service_name + " service charge:</b><br /><table id='t01'><tr><th><b> Purchase amount </b></th><th><b>Service charge</b></th><th><b> Slaps </b></th></tr>" + text_sc + "</table></div>";
+                    //$("#service_charge_table").empty().append ("<br /><table id='t01'><tr:nth-clid><th><b> Due amount </b></th><th><b>Service charge amount</b></th><th><b>Total Due amount</b></th></tr><tr align='center'><td>  " + due_amount + " LE</td><td>" + eqv_sc_value + " LE</td></td><td>" + total_due_amount + " LE</td></tr></table>");
+                }
+            }
+        }
+        function new_sc_range_list() { //update 9-2-2019
+            text_sc = "";
+            for (i = 0; i < comms.length; i++) {
+                min_amount = comms[i].start_amount;
+                max_amount = comms[i].end_amount;
+                sc_value = comms[i].value;
+                sc_type = comms[i].type;
+                sc_min_amount = comms[i].min_amount;
+                if (sc_type == COMMISSION_TYPE_PERCENT) { //types - COMMISSION_TYPE_PERCENT; COMMISSION_TYPE_DOLLAR;
+                    service_charge_value_type_text = " %";
+                } else {
+                    service_charge_value_type_text = " EGP";
+                }
+                if (i < (comms.length - 1)) {
+                    text_sc = text_sc + "<tr><td>" + min_amount + " - " + max_amount + " EGP</td><td>" + sc_value + service_charge_value_type_text + "</td><td>" + sc_min_amount + " EGP </td></tr>";
+                } else if (min_amount != max_amount) {
+                    if (comms.length > 1) {
+                        text_sc = text_sc + "<tr><td>  above" + min_amount + " EGP</td><td>" + sc_value + service_charge_value_type_text + "</td></tr><td>" + sc_min_amount + " EGP </td>";
+                    } else {
+                        text_sc = text_sc + "<tr><td>  " + due_amount + " EGP</td><td>" + sc_value + service_charge_value_type_text + "</td><td>" + sc_min_amount + " EGP </td></tr>";
+                    }
+                } else {
+                    text_sc = text_sc + "<tr><td>  " + min_amount + " EGP</td><td>" + sc_value + service_charge_value_type_text + "</td><td>" + sc_min_amount + " EGP </td></tr>";
+                }
+                if ((due_amount <= max_amount) && (due_amount >= min_amount)) {
+                    if (sc_type == COMMISSION_TYPE_PERCENT) {
+                        total_due_amount = (Number(due_amount) * (1 + (Number(sc_value) / 100))).toFixed(2);
+                        eqv_sc_value = (Number(total_due_amount) - Number(due_amount)).toFixed(2);
+                    } else {
+                        total_due_amount = (Number(due_amount) + Number(sc_value)).toFixed(2);
+                        eqv_sc_value = (Number(sc_value)).toFixed(2);
+                    }
+                } else if (min_amount == max_amount) {
+                    if (sc_type == COMMISSION_TYPE_PERCENT) {
+                        total_due_amount = (Number(min_amount) * (1 + (Number(sc_value) / 100))).toFixed(2);
+                        eqv_sc_value = (Number(total_due_amount) - Number(min_amount)).toFixed(2);
+                        due_amount = min_amount;
+                    } else {
+                        total_due_amount = (Number(min_amount) + Number(sc_value)).toFixed(2);
+                        eqv_sc_value = (Number(sc_value)).toFixed(2);
+                    }
+                }
+            }
+        }
+        function sc_range_list() {
+            text_sc = "";
+            for (i = 0; i < sc_ranges.length; i++) {
+                min_amount = sc_ranges[i].min_amount;
+                max_amount = sc_ranges[i].max_amount;
+                serv_charge = sc_ranges[i].serv_charge;
+                if (i < (sc_ranges.length - 1)) {
+                    text_sc = text_sc + "<tr align='center'><td>" + min_amount + " - " + (max_amount - 1) + " LE</td><td>" + serv_charge + service_charge_value_type_text + "</td></tr>";
+                } else if (due_amount > 0) {
+                    if (sc_ranges.length > 1) {
+                        text_sc = text_sc + "<tr align='center'><td>  above" + min_amount + " LE</td><td>" + serv_charge + service_charge_value_type_text + "</td></tr>";
+                    } else {
+                        text_sc = text_sc + "<tr align='center'><td>  " + due_amount + " LE</td><td>" + serv_charge + service_charge_value_type_text + "</td></tr>";
+                    }
+                } else {
+                    text_sc = text_sc + "<tr align='center'><td>  " + min_amount + " LE</td><td>" + serv_charge + service_charge_value_type_text + "</td></tr>";
+                }
+            }
+        }
+        function enableNext(f) {
+            next = document.getElementById("next");
+            if (f == 0 || card_payment_status) {
+                $("#nav_pay").click(function() {
+                    ;
+                    return false;
+                }).hide();
+            } else {
+                $("#nav_pay").click(function() {
+                    pay_button();
+                    return false;
+                }).show(); //update 9-2-2019
+                if ((service_id != PROV_BEE_CARD_SER_BEE_CARD && full_inserted_amount == evoucher_amount && full_inserted_amount >= 0.01)) {
+                    //next.src = "images/btn_get_beecard.png";
+                    $("#next").empty().append("<div class='nav_next'><button type='button'class='get_bee_card nav_text_white' onclick='pay_button()'>Get Basata Card</button></div>")
+                } else {
+                    //next.src = "images/btn_pay.png";
+                    $("#next").empty().append("<div class='nav_next'><button type='button'class='pay nav_text_color' onclick='pay_button()'>Pay&nbsp;<img class='nav_img_right' src='images/nav/btn_next_white.png'></button></div>");
+                    document.getElementById("inserted_amount").style.color="#25BB7F";
+                }
+            }
+        }
+        function enablePrev(f) {
+            prev = document.getElementById("prev");
+            if (f == 0) {
+                $("#nav_back_2").click(function() {
+                    ;
+                    return false;
+                }).hide();
+                //prev.src = images/btn_back_grayscale.png;
+                $("#nav_home_page_2").hide();
+            } else {
+                $("#nav_back_2").click(function() {
+                    back_button();
+                    return false;
+                }).show();
+                $("#nav_home_page_2").show();
+                /* prev.src = "images/btn_back_yellow.png"; */
+            }
+        }
+        function showStatusText() {
+            $("#notaccepted").empty().append("<div class='alert_msg_2_2'>Collect your banknote and <br> replace with another as it was <br> not accepted by the machine<br></div>");
+            $("#alert_bg").show();
+        }
+        function showNotAccepted(val) {
+            var value = new String(val);
+            if (value.search("(1)") != -1) {
+                $("#notaccepted").empty().append("<div class='alert_msg_2_2'>Collect your banknote and <br> replace with another as it was <br> not accepted by the machine<br></div>");
+            }
+            if (value.search("(2)") != -1) {
+                $("#notaccepted").empty().append("<div class='alert_msg_2_2'>Maximum payment value is reached! <br></div>");
+            }
+            if (value.search("(3)") != -1) {
+                $("#notaccepted").empty().append("<div class='alert_msg_2_2'>Banknote of this nominal is not accepted! <br></div>");
+            }
+            $("#alert_bg").show();
+        }
+        function hideStatusText() {
+            $("#alert_bg").hide();
+        }
+        function showStatusText2() {
+            $("#alert_bg2").show();
+        }
+        function hideStatusText2() {
+            $("#alert_bg2").hide();
+        }
+        function showStatusText3() {
+            $("#alert_bg3").show();
+        }
+        function hideStatusText3() {
+            $("#alert_bg3").hide();
+        }
+        function hideConfirmation() {
+            $("#alert_bg6").hide()
+        }
+        function show_message() {
+            full_inserted_amount = Math.floor((inserted_amount + forced_change_amount + .0000000000001) * 100) / 100
+            /**
+            alert(
+                "service_id                       = " + service_id + "\n" +
+                "total_due_amount                 ="  + total_due_amount +"\n" +
+                "eqv_sc_value                     ="  + eqv_sc_value  +"\n" +
+                "inserted_amount                  = " + inserted_amount + "\n" +
+                "purchase_amount                  = " + purchase_amount + "\n" +
+                "due_amount                       = " + due_amount + "\n" +
+                "service_charge_value_in_amount   = " + service_charge_value_in_amount + "\n" +
+                "bank_intercharge                 = " + bank_intercharge + "\n" +
+                "min_amount                       = " + min_amount + "\n" +
+                "max_amount                       = " + max_amount + "\n" +
+				"full_inserted_amount             = " + full_inserted_amount + "\n" +																	 
+                "\n"
+                
+            );
+            /**/
+            service_fee = Math.floor((bank_intercharge + service_charge_value_in_amount + .0000000000001) * 100) / 100;
+            choose_payment_infos();
+            top_message_has_change();
+            service_charge();
+            evoucher_list();
+			set_service_icon('get_banknotes', 'en');//update 03-11-2022
+            $("#inserted_amount").text(full_inserted_amount);
+            $("#fixed_denomination").text(fixed_denomination);
+            $("#purchase_amount").text(purchase_amount);
+            $("#has_change_text").empty();
+            $("#has_change_text").append("Cancelled Basata Card & Change amount: <strong><span style='color: #E60000'>" + evoucher_amount + "</span> </strong> EGP");
+            if (full_inserted_amount > 0.001 || evoucher_amount > 0.001) {
+                enablePrev(0);
+                enableNext(1);
+            } else {
+                enablePrev(1);
+                enableNext(0);
+            }
+        }
+        function choose_payment_infos(){
+            if(min_amount == max_amount){
+                $("#content_ev_service").empty().append("Service amount<br /><span class='bill_due_amount_text'><span class='due_amount'>" + min_amount + "</span> EGP</span>").show();
+                $("#content_bill_page").hide();
+            }else if(due_amount > 0){
+                $("#content_ev_service").hide();
+                $("#content_bill_page").empty().append("Due amount<br/><span class='bill_due_amount_text'><span id='bill_due_amount'>" + due_amount + "</span> EGP</span>");
+                if(card_payment_status){
+                    $(".btn_pay_full").show();
+                    $(".btn_pay_partial").show();
+                }
+                else{
+                    $(".btn_pay_full").hide();
+                    $(".btn_pay_partial").hide();
+                }
+            }
+            else{
+                $("#content_ev_service").hide();
+                $("#content_bill_page").hide();
+            }
+        }
+        function top_message_has_change() {
+            var DENIED = 1;
+            var has_change = "none";
+            text_change = "";
+            if (evoucher_amount > 0) {
+                text_change = "<strong>Change: </strong> Basata Card <strong><span class='alert_text'>" + evoucher_amount + "</span></strong> EGP. ";
+                if ((purchase_amount < due_amount) && (partial_payment_status == DENIED)) {
+                    text_change = "Inserted amount is less than the total amount.<br />" + text_change;
+                } else if ((purchase_amount > due_amount) && (overpayment_status == DENIED)) {
+                    text_change = "Inserted amount is more than the total amount.<br />" + text_change;
+                }
+                if (divides_size > 1) {
+                    text_change = text_change + "Your recharge will be processed <br /> into two or more transactions. <br />";
+                }
+                $("#text_change").empty().append(text_change);
+                $("#has_change").show();
+            }
+            if (divides_size < 2) {
+                $("#standard").show();
+                $("#non_standard").hide();
+            } else if (divides_size > 1 && evoucher_amount == 0) {
+                $("#standard").hide();
+                $("#non_standard").show();
+                $("#msg_non_standard").empty().append("Your recharge will be processed <br /> into two or more transactions. <br />");
+                $("#has_change").show();
+            }
+        }
+        function pay_button() {
+            if (service_id != PROV_BEE_CARD_SER_BEE_CARD && full_inserted_amount == evoucher_amount && full_inserted_amount >= 0.01) {
+                $("#alert_bg6").show();
+            } else if (full_inserted_amount >= 0.01 || evoucher_amount >= 0.01) {
+                kiosk.Init(PAGE_ENABLE_BA, 0);
+                setTimeout(pay_button_withtimeout, 1000);
+            } else {
+                ;
+            }
+        }
+        function pay_button_withtimeout() {
+            if (full_inserted_amount >= 0.01 || evoucher_amount >= 0.01) {
+                kiosk.Call(CMD_NEXT, PAGE_CONFIRM_PAYMENT)
+            } else {
+                kiosk.Init(PAGE_ENABLE_BA, 1);
+            }
+        }
+        function back_button() {
+            if (full_inserted_amount == 0 && evoucher_amount == 0) {
+                kiosk.Init(PAGE_ENABLE_BA, 0);
+                setTimeout(back_button_withtimeout, 2000);
+            }
+        }
+        function back_button_withtimeout() {
+            if (full_inserted_amount == 0 && evoucher_amount == 0) {
+                kiosk.Call(CMD_PREV, PAGE_ENTER_PHONE);
+            } else {
+                kiosk.Init(PAGE_ENABLE_BA, 1);
+            }
+        }
+        function add_beecard() {
+            cls();
+            enter_the_needed_amount = 0;
+            if (count_ev < max_beecard_count) {
+                $("#enter_beecard_num_info").empty().append("Enter the Basata Card ID:");
+                $("#enter_beecard").show();
+                $("#beecard_payment_method").hide();
+                $("#enter_beecard_num").show();
+                $("#done_beecard").hide();
+                $("#enter_beecard_buttons").show();
+                $("#enter_beecard_amount_buttons").hide();
+            } else {
+                $("#done_beecard_message").empty().append("You added maximum count of BeeCards. <br />You can pay only with " + max_beecard_count + " cards. ");
+                $("#done_beecard").show();
+                $("#enter_beecard").hide();
+                $("#confirmation_cut_beecard").hide();
+                $("#ok_beecard_popup").show();
+            }
+        }
+        function key(k) {
+            ph_num = $("#phone").val();
+            if (ph_num == null)
+                ph_num = "";
+            if (ph_num.length < 15) {
+                ph_num = ph_num + k;
+                if ((ph_num.length == 3 || ph_num.length == 7 || ph_num.length == 11) && enter_the_needed_amount == 0) {
+                    ph_num = ph_num + "-";
+                }
+                $("#phone").val(ph_num);
+            }
+            if (ph_num.length >= 15)
+                enableSubmit(1);
+        }
+        function cls() {
+            ph_num = "";
+            $("#phone").val(ph_num);
+            enableSubmit(0);
+        }
+        function bksp() {
+            ph_num = $("#phone").val();
+            if (ph_num.length > 0) {
+                if ((ph_num.length == 4 || ph_num.length == 8 || ph_num.length == 12) && enter_the_needed_amount == 0) {
+                    ph_num = ph_num.substr(0, ph_num.length - 2);
+                } else {
+                    ph_num = ph_num.substr(0, ph_num.length - 1);
+                }
+                $("#phone").val(ph_num);
+            }
+            if (ph_num.length < 15) {
+                enableSubmit(0);
+            }
+        }
+        function enableSubmit(f) {
+            if (f == 0){
+                $("#submit").hide(); //images/btn_confirm_grayscale.png
+            } else{
+                $("#submit").show();
+            }    
+        }
+        /* function enableSubmit(f) {
+            submit = document.getElementById("submit");
+            if (f == 0){
+                submit.src = ""; //images/btn_confirm_grayscale.png
+            } else{
+                submit.src = "images/btn_continue_yellow.png";
+            }    
+        } */
+        function accept_beecard(beecard_event) {
+            if (beecard_event == "submit_beecard_id") {
+                evoucher_id = $("#phone").val().replace(/-/g, "");
+                if (evoucher_id.length == 12) {
+                    cls();
+                    $("#wait_popup").show();
+                    $("#enter_beecard").hide();
+                    kiosk.Call(TOOL_SUBMIT_EVOUCHER, 'accept_beecard', evoucher_id);
+                }
+            } else if (beecard_event == "submit_beecard_amount") {
+                if (ph_num <= last_ev.amount && ph_num > 0) {
+                    evoucher_id = last_ev.id;
+                    evoucher_amount2 = ph_num;
+                    kiosk.Call(TOOL_CUT_EVOUCHER, 'accept_beecard_amount', evoucher_id, evoucher_amount2);
+                    close_beecard_popup();
+                } else {
+                    popup_informs('incorrect_amount');
+                }
+            } else {
+                close_beecard_popup();
+            }
+        }
+        function done(event, entry_point, status) {
+            /**
+            var TOOL_SUBMIT_EVOUCHER = "TOOL_SUBMIT_EVOUCHER";
+            var NO_CONNECTION = "NO_CONNECTION";
+            var TOOL_ERROR = "TOOL_ERROR";
+            var TOOL_CUT_EVOUCHER = "TOOL_CUT_EVOUCHER";
+            var TOOL_CARD_PAYMENT = "TOOL_CARD_PAYMENT";
+            var TOOL_CALCULATE_CARD_PAYMENT = "TOOL_CALCULATE_CARD_PAYMENT";
+            /**/
+            last_ev = evouchers[evouchers.length - 1];
+            evoucher_list();
+            switch (event) {
+                case TOOL_SUBMIT_EVOUCHER: {
+                    switch (entry_point) {
+                        case 'accept_beecard': {
+                            $("#wait_popup").hide();
+                            $("#done_beecard").show();
+                            $("#enter_beecard").hide();
+                            var ev_format = last_ev.id;
+                            ev_format = ev_format[0] + ev_format[1] + ev_format[2] + "-" + ev_format[3] + ev_format[4] + ev_format[5] + "-" + ev_format[6] + ev_format[7] + ev_format[8] + "-" + ev_format[9] + ev_format[10] + ev_format[11];
+                            if (last_ev.status == EV_SUCCESS && !ev_already_exists) {
+                                var d = new Date();
+                                var day = d.getDate();
+                                var month = d.getMonth() + 1;
+                                var year = d.getFullYear();
+                                //document.write(day + "/" + month + "/" + year);
+                                $("#done_beecard_message").empty().append("<span align='left'><strong> Basata Card details:</strong> <br /><br /> Basata card ID: " + ev_format + "<br /> Amount: " + last_ev.amount + "EGP</span>");
+                                $("#confirmation_cut_beecard").show();
+                                $("#ok_beecard_popup").hide();
+                            } else {
+                                $("#done_beecard_message").empty().append("Oops..!<br />");
+                                $("#confirmation_cut_beecard").hide();
+                                $("#ok_beecard_popup").show();
+                                if (ev_already_exists) {
+                                    $("#done_beecard_message").empty().append("Basata card ID: " + ev_format + " is already used");
+                                } else if (last_ev.status == EV_NOT_FOUND) {
+                                    $("#done_beecard_message").empty().append("Basata card ID: " + ev_format + " not found");
+                                } else if (last_ev.status == EV_EXPIRED) {
+                                    $("#done_beecard_message").empty().append("Basata card ID: " + ev_format + " is expired");
+                                } else if (last_ev.status == EV_NEW) {
+                                    $("#done_beecard_message").empty().append("Please try again later. Basata card ID: " + ev_format); //ops
+                                } else if (last_ev.status == EV_SPLIT || last_ev.status == EV_MERGE || last_ev.status == EV_INPROGRESS || last_ev.status == EV_USED) {
+                                    $("#done_beecard_message").empty().append("Basata card ID: " + ev_format + " is already used");
+                                }
+                            }
+                        }
+                        break;
+                    }
+                }
+                break;
+                case NO_CONNECTION:
+                case TOOL_ERROR: {
+                    $("#wait_popup").hide();
+                    popup_informs('no_connection');
+                }
+                break;
+                case TOOL_CUT_EVOUCHER: {
+                    close_beecard_popup();
+                }
+                break;
+                case TOOL_CARD_PAYMENT: {
+                    $("#card_popup_countdown").hide();
+                    $("#waiting_card_payment").hide();
+                    $("#card_payment_method_info").show();
+                    if (status == "00") {
+                        $("#card_next").show();
+                        $("#transaction_success").show();
+                    } else if (status == "AUTH_RECEIVED") {
+                        run_count_down(40);
+                        $("#card_popup_countdown").show();
+                    } else {
+                        if(status == "51"){
+                            $("#card_popup_message").empty().append("Insufficient funds.<br> Please take out your Card and press &quot;Home page&quot;");
+                        }
+                        $("#transaction_error").show();
+                    }
+                }
+                break;
+                case TOOL_CALCULATE_CARD_PAYMENT: {
+                    show_message();
+                    if(entry_point == "due_amount"){
+                        $("#content_1").show();
+                        $("#btn_question_mark_1").hide();
+                        $("#btn_question_mark_2").hide();
+                        $("#add_beecard").hide();
+                        $("#one_by_one").hide();
+                        $("#insert_cash").hide();
+                        $("#pos_text").hide();
+                        $("#pos_img").show();
+                        $("#inserted_amount_info").text("");
+                        $("#sc_is_amount").text("Service fees");
+                    }else if(entry_point == "fixed_amount"){
+                        $("#confirm_payment_detail").show();
+                        service_fee = Math.floor((bank_intercharge + service_charge_value_in_amount + .0000000000001) * 100) / 100;
+                        $("#pay_amount_details").empty().append(
+                            "<div class='pay_amount_infos'>Amount</div><div class='pay_amount_infos'>" + purchase_amount + " EGP</div><div class='pay_amount_infos'>Service charge</div><div class='pay_amount_infos'>" + service_fee + " EGP</div><div class='pay_amount_dt_line'></div><div class='pay_amount_infos'>Total amount</div><div class='pay_amount_infos'>" + inserted_amount + " EGP</div></div>"
+                        );
+                    }else if(entry_point == "calculate_amount"){
+                        $("#confirm_payment_detail").show();
+                        service_fee = Math.floor((bank_intercharge + service_charge_value_in_amount + .0000000000001) * 100) / 100;
+                        $("#pay_amount_details").empty().append(
+                            "<div class='pay_amount_infos'>Amount</div><div class='pay_amount_infos'>" + purchase_amount + " EGP</div><div class='pay_amount_infos'>Service fees</div><div class='pay_amount_infos'>" + service_fee + " EGP</div><div class='pay_amount_dt_line'></div><div class='pay_amount_infos'>Total amount</div><div class='pay_amount_infos'>" + inserted_amount + " EGP</div></div>"
+                        );
+                    }else{
+                        console.error("Something went wrong with Done Tool calculate card payment");
+                    }
+                }
+                break;
+            }
+        }
+        function close_beecard_popup(close_beecard_event) {
+            enter_the_needed_amount = 0;
+            document.getElementById("done_beecard_message");
+            if (close_beecard_event == "cancel_cut_beecard") {
+                $("#done_beecard").show();
+                $("#enter_beecard").hide();
+            } else {
+                $("#done_beecard").hide();
+                $("#enter_beecard").hide();
+                $("#confirmation_cancel_beecard").hide();
+            }
+            $("#beecard_payment_method").show();
+        }
+        function cut_beecard(cut_beecard_event) {
+            /*beecardni bo'lish oynasidagi buttonlar*/
+            if (cut_beecard_event == "full") {
+                evoucher_id = last_ev.id;
+                //Update 14-10-2020 -- check fraction in VDF TP service
+                var fraction = last_ev.amount % 1
+                var op_div = (last_ev.amount - fraction) % 5
+                //alert("service_id= " + service_id + "\n" +"fraction="  + fraction +"\n" + "last_ev.amount="  + last_ev.amount  +"\n" + "\n");
+                if (service_id == PROV_VODAFONE_RECHARGE_SER_RECHARGE || service_id == PROV_VODAFONE_ADSL_SER_RECHARGE) {
+                    if (op_div == 0) {
+                        evoucher_amount2 = (last_ev.amount - fraction);
+                    } else if (last_ev.amount > 5) {
+                        evoucher_amount2 = (last_ev.amount - op_div - fraction);
+                    } else {
+                        evoucher_amount2 = 0;
+                    }
+                } else {
+                    evoucher_amount2 = last_ev.amount;
+                }
+                close_beecard_popup();
+                kiosk.Call(TOOL_CUT_EVOUCHER, 'cut_beecard_' + cut_beecard_event, evoucher_id, evoucher_amount2); //davomini qil done() ichiga
+            } else if (cut_beecard_event == "part") {
+                cls();
+                enter_the_needed_amount = 1;
+                $("#enter_beecard_num_info").empty().append("Enter the needed amount:");
+                $("#done_beecard").hide();
+                $("#enter_beecard_buttons").hide();
+                $("#enter_beecard").show();
+                $("#enter_beecard_amount_buttons").show();
+            }
+        }
+        function evoucher_list() {
+            text_ev = "";
+            empty_ev = ""; //add bee card button;
+            count_ev = 0;
+            summ_used = 0;
+            summ_ev_amount = 0;
+            for (i = 0; i < evouchers.length; i++) {
+                id = evouchers[i].id;
+                id = id[0] + id[1] + id[2] + "-" + id[3] + id[4] + id[5] + "-" + id[6] + id[7] + id[8] + "-" + id[9] + id[10] + id[11];
+                amount = evouchers[i].amount;
+                used = evouchers[i].used;
+                x_image = 'onclick="cancel_beecard(\'' + evouchers[i].id + '\');"';
+                /* x_style = "style='background-color:#EFC936;color: #272425;'"; */
+                x_style = "style='background-color:#ffffff;'";
+                if (evouchers[i].status == EV_SUCCESS
+                    //|| evouchers[i].status == EV_NOT_FOUND 
+                ) {
+                    if (used == 0) {
+                        x_image = "";
+                        x_style = "style='background-color:#e9eaea;border: none;'";
+                    }
+                    text_ev = text_ev + 
+                    "<button type='button'" + x_image + x_style + " class='add_beecard_id red center_icon_beecard'>ID " + id + "<br/>Card amount " + amount + " EGP<br/>Used amout" + used + " EGP<br/><img src='images/gen/close.png'/>";
+
+                    /* "<div class='add_beecard_id'" + x_image + x_style + "><div><div class='beecard_id_title'>Card amount " + amount + " EGP<br /><br /></div><div class='beecard_id_amount'>Used amout:" + used + " EGP </div><div class='beecard_id_number'>" + id + "</div><div class='beecard_id_line'></div><div class='beecard_id_del_link'>Delete Basata card</div><img class='beecard_id_del_icon' src ='images/delete_icon_beecard.png'/></div></div>"; */
+                    //text_ev = text_ev + "<tr align='center'" + x_style + "><td>" + x_image + " </td><td> " + id + " </td><td> " + amount + " LE </td><td> " + used + " LE </td></tr>";
+                    count_ev = count_ev + 1;
+                    summ_used = summ_used + used;
+                    summ_ev_amount = summ_ev_amount + amount;
+                }
+            }
+            for (j = 0; j < 6 - count_ev; j++) {
+                empty_ev = empty_ev +
+                    "<button type='button' class='add_beecard_id black' onClick='add_beecard()'><img class='basata_card_img' src='images/gen/add_basata_card.png'/><br/>Add Basata card ID</button>";
+                    /* <div class='add_beecard_id'><div class='beecard_id_add_bg' onClick='add_beecard()' ><div class='beecard_id_add_link'>Add another Basata ID</div></div></div> */
+            }
+            if (text_ev != "") {
+                document.getElementById("used_beecard").style.opacity = "1";
+                document.getElementById("used_beecard").style.color = "#E60000";
+                $("#add_beecard_ids").empty().append(text_ev + empty_ev);
+                $("#ev_table").empty().append("<br /><span style='font-size:50px'>" + summ_used + " </span>EGP");
+            }
+            $("#total_ev_amount_top").text(summ_used);
+            //full_used_ev_amount = summ_ev_amount;
+        }
+        function cancel_beecard(cancel_evoucher_id) {
+            $("#done_beecard_message").empty().append("Do you want to cancel this Basata Card amount? <br /> Cancelled Basata Card amount will be added <br /> to your change amount as a new Basata Card <br /> with a new ID.");
+            document.getElementById("done_beecard_message");
+            $("#done_beecard").show();
+            $("#enter_beecard").hide();
+            $("#confirmation_cut_beecard").hide();
+            $("#ok_beecard_popup").hide();
+            $("#confirmation_cancel_beecard").show();
+            cancel_ev_id = cancel_evoucher_id;
+        }
+        function confirmed_cancel_beecard() {
+            kiosk.Call(TOOL_CUT_EVOUCHER, 'cancel_beecard', cancel_ev_id, 0);
+            close_beecard_popup();
+        }
+        function popup_informs(event) {
+            $("#alert_bg5").show();
+            if (event == "terms") {
+                /* $("#popup_informs_message").empty().append("<div class='alert_msg_2_3' align='left'><br /><strong>Instructions:</strong><br />- The machine give change as a Basata Card. <br />- Only banknotes of 5 LE. and above are accepted and must be inserted one by one. <br />-	You can use Basata Card in payment process. <br />" + min_payment_text + "<br /><br /><img style='height:230px' src='images/what_is_beecard.png'/></div>"); */
+                $("#popup_informs_message").empty().append("<div><ul class='ulist_1'><li><span class='alert_text'>-</span> Please note that terminal does not give change</li><li><span class='alert_text'>-</span> Only banknotes of 10 EGP and above are accepted </li><li><span class='alert_text'>-</span> Must inserted one-by-one</li><li><span class='alert_text'>-</span> You can use Basata Card in payment process</li></ul></div>");
+            } else if (event == "bqm1") { //bqm1 = button question marker
+                document.getElementById("alert_bg5").style.zIndex = 3;
+                inserted_cash_amount = full_inserted_amount - summ_ev_amount;
+                $("#popup_informs_message").empty().append("<div class='alert_msg_2' align='center'><br />Inserted amount: " + inserted_cash_amount + " LE <br />Basata Card amount: " + summ_ev_amount + " LE <br />____________________<br />Total amount: " + full_inserted_amount + " LE</div>");
+            } else if (event == "bqm2") {
+                service_charge();
+                $("#popup_informs_message").empty().append(service_charge_in_popup);
+            } else if (event == "no_connection") {
+                document.getElementById("alert_bg5").style.zIndex = 5;
+                $("#popup_informs_message").empty().append("<div class='alert_msg_2'><br /><br />Connection error.</div>");
+            } else if (event == "incorrect_amount") {
+                document.getElementById("alert_bg5").style.zIndex = 5;
+                $("#popup_informs_message").empty().append("<div class='alert_msg_2'><br /><br />Invalid amount.<br />Please enter correct amount.</div>");
+            } else {
+                ;
+            }
+        }
+        function popup_informs_close() {
+            $("#alert_bg5").hide();
+            if (instruction_showed == 0) {
+                //kiosk.Init(PAGE_GET_BANKNOTES, 1);
+                instruction_showed = 1;
+            }
+        }
+        function btn_next(cmd_next) {
+            if (cmd_next == "open_beecard") {
+                kiosk.Init(PAGE_ENABLE_BA, 0);
+                $("#choose_payment_method").hide();
+                /* $("#container_3").css("background", "url(images/bg_getbanknote.png)"); */
+                $("#content_1").hide();
+                $("#type_icon_3").hide();
+                $("#nav_status").hide();
+                $("#nav_buttons").hide();
+                $("#beecard_payment_method").show();
+            }
+            else if (cmd_next == "close_beecard") {
+                kiosk.Init(PAGE_ENABLE_BA, 1);
+                $("#content_1").show();
+                service_charge();
+                $("#type_icon_3").show();
+                $("#nav_status").show();
+                $("#nav_buttons").show();
+                $("#beecard_payment_method").hide();
+            }
+            else if (cmd_next == "choose_payment_method") {
+                /* $("#container_3").css("background-image", "url(images/bg_payment_method.png)"); */
+                $("#choose_payment_method").show();
+            }
+            else if (cmd_next == "card") {
+                kiosk.Init(PAGE_ENABLE_BA, 0);
+                card_payment_status = true;
+                choose_payment_infos();
+                $("#choose_payment_method").hide();
+                /* $("#container_3").css("background", "url(images/bg_getbanknote.png)"); */
+                if(due_amount > 0 && min_amount != max_amount){ //12-12-2022 show details MSG for vouchers
+                    calculate_charge("due_amount", due_amount);
+                    //console.log("Card Due amount");
+                }else if(min_amount == max_amount){
+                    calculate_charge("fixed_amount", min_amount);
+                    //console.log("Card PIN Card");
+                }else{
+                    $("#enter_card_amount").show();
+                }
+            }
+            else if (cmd_next == "cash") {
+                if (instruction_showed == 0) {
+                popup_informs('terms');
+                }
+                kiosk.Init(PAGE_ENABLE_BA, 1);
+                //alert("kiosk.Init(PAGE_ENABLE_BA, 1)");
+                /* $("#container_3").css("background", "url(images/bg_getbanknote.png)"); */
+                $("#choose_payment_method").hide();
+                $("#content_1").show();
+                service_charge();
+            }
+            else if(cmd_next == "pay_with_card"){
+                close_pages("all");
+                $("#waiting_card_payment").show();
+                setTimeout(send_card_amount, 100, "payment", purchase_amount)
+            }
+            else if(cmd_next == "calculate_amount"){
+                $("#enter_card_amount").hide();
+                setTimeout(calculate_charge, 100, cmd_next, $("#amount_value").val());
+            }
+            else if(cmd_next == "enter_card_amount"){
+                close_pages("all");
+                $("#enter_card_amount").show();
+            }
+        }
+        function btn_back(cmd_back){
+            if(cmd_back == "choose_pay_method"){
+                kiosk.Init(PAGE_ENABLE_BA, 0);
+                card_payment_status = false;
+                choose_payment_infos();
+                close_pages("all");
+                /* $("#container_3").css("background-image", "url(images/bg_payment_method.png)"); */
+                $("#choose_payment_method").show();
+                enablePrev(1);
+            }
+        }
+        function run_count_down(sec){
+            var countDownSeconds = sec;
+            var x = setInterval(function() {
+                $("#count_down").empty().append(countDownSeconds);
+                countDownSeconds = countDownSeconds - 1;
+                if (countDownSeconds < 0) {
+                    clearInterval(x);
+                    $("#count_down").empty().append("0");
+                }
+            }, 1000);
+            return false;
+        }
+        function send_card_amount(event, amount) {
+            //console.log("Event = " + event + "; Amount = " + amount + ";");
+            kiosk.Call(TOOL_CARD_PAYMENT, event, amount, "EGP");
+            //setTimeout(done, 2000, "TOOL_CARD_PAYMENT", event, "AUTH_RECEIVED");
+        }
+        function calculate_charge(event, amount){
+            //console.log("Event = " + event + "; Amount = " + amount + ";");
+            kiosk.Call(TOOL_CALCULATE_CARD_PAYMENT, event, amount);
+            //setTimeout(done, 2000, "TOOL_CALCULATE_CARD_PAYMENT", event);
+        }
+        function close_pages(k){
+            if(k == "all"){
+                $("#alert_bg").hide();
+                $("#alert_bg2").hide();
+                $("#alert_bg3").hide();
+                $("#alert_bg5").hide();
+                $("#wait_popup").hide();
+                $("#done_beecard").hide();
+                $("#enter_beecard").hide();
+                $("#alert_bg6").hide();
+                $("#choose_payment_method").hide();
+                $("#has_change").hide();
+                $("#beecard_payment_method").hide();
+                $("#content_1").hide();
+                $("#waiting_card_payment").hide();
+                $("#card_payment_method_info").hide();
+                $("#enter_card_amount").hide();
+                $("#confirm_payment_detail").hide();
+            }
+        }
+        function enter_amount(k) {
+            ph_num = $("#amount_value").val();
+            if (ph_num == null || ph_num == undefined){
+                ph_num = "";
+            }
+            if(k == "clean"){
+                ph_num = "";
+            }else if (k == "bksp"){
+                if (ph_num.length > 0)
+                    ph_num = ph_num.substr(0, ph_num.length - 1);
+            }else{
+                if ((ph_num + k) <= max_amount && (ph_num + k) > 0){
+                    ph_num = parseInt(ph_num + k);
+                }                    
+            }
+            $("#amount_value").val(ph_num);
+            if(ph_num < 10){
+                $("#continue").hide();
+            }else{
+                $("#continue").show();
+            }
+        }
+        </script>
+    </head>
+    <body>
+        <div id="container_3">
+            <div id="nav_logo"><img src="images/logo/basata_logo2.png"/></div>
+            <h1 class="welcome_text"><span class="basata_word">Basata</span>&nbsp; Self-Service terminal</h1>
+            <div id="nav_status"><img id="type_icon" src="images/gen/logo_vodafone.png" /></div>
+            <div class="sel_ser">
+                <h2 id="type_icon_3">Service:</h2>
+            </div>
+            <div id="alert_bg" style="display:none">
+                <div class="popup_1">
+                    <img class="alert_img" src="images/gen/alert.png"><br/><br/>
+                    <div id="notaccepted">
+                        <div class="alert_msg_2_2">
+                            Collect your banknote and replace with another one as it was not accepted by the machine <br />
+                        </div>
+                    </div>
+                    <div class="nav_center">
+                        <button type="button" class="ok nav_text_white" onclick="hideStatusText()">Ok&nbsp;</button>
+                    </div>
+                </div>
+            </div>
+            <div id="alert_bg2" style="display:none">
+                <div class="popup_1">
+                    <img class="alert_img" src="images/gen/alert.png"><br/><br/>
+                    <div class="alert_msg_2_1">
+                        Unable to accept more banknotes. Sorry for any inconvenience.
+                        Please call customer service 16233 for inquiries or assistance.
+                        Please click &quot;OK&quot; to complete the transaction with inserted amount.
+                    </div>
+                    <div class="nav_center">
+                        <button type="button" class="ok nav_text_white" onclick="pay_button()">Ok&nbsp;</button>
+                    </div>
+                </div>
+            </div>
+            <div id="alert_bg3" align="center" style="display:none">
+                <div class="popup_1" style="display:none">
+                    <img class="alert_img" src="images/gen/alert.png"><br/><br/>
+                    <div class="alert_msg_2_2">
+                        This payment cannot be proceeded. Unable to accept the banknote.
+                        Please call customer service 16233 for inquiries or assistance.
+                        Please click &quot;OK&quot;
+                    </div>
+                    <div class="nav_center">
+                        <button type="button" class="ok nav_text_white" onclick="back_button()">Ok&nbsp;</button>
+                    </div>
+                </div>
+            </div>
+            <div id="alert_bg5" style="display:none">
+                <div class="popup_1">
+                    <img class="alert_img" src="images/gen/alert.png"><br/>
+                    <div id="popup_informs_message" class="alert_msg_1"></div>
+                    <div class="nav_center">
+                        <button type="button" class="ok nav_text_white" onclick="popup_informs_close();">Ok&nbsp;</button>
+                    </div>
+                </div>
+            </div>
+            <div id="wait_popup" style="display:none">
+                <div id="popup_top">
+                    <div class="alert_msg_top">
+                        Please wait, your <span class="alert_text">Basata</span> card is being verified...
+                        <img src="images/gen/please_wait.gif" />
+                    </div>
+                </div>
+            </div>
+            <div id="done_beecard" style="display:none">
+                <div class="popup_1">
+                    <img class="basata_card_logo" src="images/light_mood/basatacard.png"><br/><br/>
+                    <div id="done_beecard_message" class="alert_msg_1"></div>
+                    <div id="ok_beecard_popup" class="nav_center" style="display:none">
+                        <button type="button" class="ok nav_text_white" onclick="close_beecard_popup()">Ok&nbsp;</button>
+                    </div>
+                    <div id="confirmation_cut_beecard" style="display:none">
+                        <div class="nav_center_1_wide">
+                            <button type="button" class="confirm_wide nav_text_white" onClick="cut_beecard('full')">Use full amount</button>
+                        </div>
+                        <div class="nav_center_2_wide">
+                            <button type="button" class="confirm_wide nav_text_white" onClick="cut_beecard('part')">Use part amount</button>
+                        </div>
+                    </div>
+                    <div id="confirmation_cancel_beecard" style="display:none">
+                        <div class="nav_center_1">
+                            <button type="button" class="confirm nav_text_white" onClick="confirmed_cancel_beecard()">Yes</button>
+                        </div>
+                        <div class="nav_center_2">
+                            <button type="button" class="no nav_text_white" onClick="close_beecard_popup()">No</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="enter_beecard" style="display:none">
+                <div id="popup_beecard">
+                    <div id="enter_beecard_num">
+                        <div class="halfleft">
+                            <img class="process_bar" src="images/gen/process_bar_pay.png"/>
+                            <div class="step_1 active_status">Payer data</div>
+                            <div class="step_2 active_status">Payment</div>
+                            <div class="step_3 faint_status">Completion</div>
+                            <div class="input_no">
+                                <input id="phone" class="input_field" type="text"/>
+                                <div id="backspace" onclick="bksp()"><img src="images/gen/btn_backspace.png"/></div>
+                            </div>
+                            <h3 class="h_0">Enter the Basata Card ID:</h3>
+                            <p class="note faint_text"><span class="alert_text">Attention!</span> The payer is responsible for the incorrectly dialed phone number.</p>
+                        </div>
+                        <div class="grid_keypad">
+                            <button type="button" id="key_1" onclick="key('1')" class="grid_key_num red">1</button>
+                            <button type="button" id="key_2" onclick="key('2')" class="grid_key_num red">2</button>
+                            <button type="button" id="key_3" onclick="key('3')" class="grid_key_num red">3</button>
+                            <button type="button" id="key_4" onclick="key('4')" class="grid_key_num red">4</button>
+                            <button type="button" id="key_5" onclick="key('5')" class="grid_key_num red">5</button>
+                            <button type="button" id="key_6" onclick="key('6')" class="grid_key_num red">6</button>
+                            <button type="button" id="key_7" onclick="key('7')" class="grid_key_num red">7</button>
+                            <button type="button" id="key_8" onclick="key('8')" class="grid_key_num red">8</button>
+                            <button type="button" id="key_9" onclick="key('9')" class="grid_key_num red">9</button>
+                            <button type="button" class="grid_key_blank"></button>
+                            <button type="button" id="key_0" onclick="key('0')" class="grid_key_num red"><div class="center_keypad">0</div></button>
+                            <button type="button" id="key_clear" onclick="cls()" class="grid_key_num"><div class="center_keypad"><img src="images/gen/red_bin.png"></div></button>
+                        </div>
+                        <div id="enter_beecard_buttons">
+                            <div class="nav_back">
+                                <button type="button" class="back nav_text" onClick="close_beecard_popup('cancel_add_beecard')"><img class="nav_img" src="images/nav/btn_back.png">Back</button>
+                            </div>
+                            <div class="nav_next">
+                                <button type="button" id="submit" class="next nav_text" style="display: none;" onClick="accept_beecard('submit_beecard_id');">Submit&nbsp;&nbsp;<img class="nav_img_right" src="images/nav/btn_next.png"></button>
+                            </div>
+                        </div>
+                        <div id="enter_beecard_amount_buttons">
+                            <div class="nav_back">
+                                <button type="button" class="back nav_text" onClick="close_beecard_popup('cancel_cut_beecard')"><img class="nav_img" src="images/nav/btn_back.png">Back</button>
+                            </div>
+                            <div class="nav_next">
+                                <button type="button" class="next nav_text" onClick="accept_beecard('submit_beecard_amount');">Continue&nbsp;&nbsp;<img class="nav_img_right" src="images/nav/btn_next.png"></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="alert_bg6" style="display:none">
+                <div id="popup_confirm_pay">
+                    <img class="alert_img" src="images/gen/alert.png"><br/><br/><br/>
+                    <div class="alert_msg_2">
+                        <div id="popup_confirm_pay_message">Your inserted amount is less than the minimum payment amount</div>
+                    </div>
+                    <br /><br />
+                    <div id="confirmation_payment_with_change">
+                        <div class="nav_center_1_wide">
+                            <button type="button" class="confirm_wide nav_text_white" onClick="hideConfirmation()">Back to insert money</button>
+                        </div>
+                        <div class="nav_center_2_wide">
+                            <button type="button" class="no_wide nav_text_white" onClick="kiosk.Call(CMD_NEXT, PAGE_CONFIRM_PAYMENT)">Get Bastat card with inserted amount</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="choose_payment_method" style="display: none">
+                <div class="payment_info">
+                    <img class="process_bar" src="images/gen/process_bar_pay.png"/>
+                    <div class="step_1_1 active_status">Payer data</div>
+                    <div class="step_2 active_status">Payment</div>
+                    <div class="step_3 faint_status">Completion</div><br/>
+                    <div id="customer_numbers">01228568886</div><br/>
+                    <div id="content_bill_page" style="display: none"></div><br/>
+                    <div id="content_ev_service" style="display: none"></div>
+                </div><br/>
+                <div id="btns_pay_method" class="btns_pay_method">
+                    <h2>Please select a payment method:</h2><br/>
+                    <button type="button" id="pos" class="btn_pay_method black" onClick="btn_next('card')"><div class="center_icon"><img src="images/gen/creditcard.png"/><br/><br/>Credit Card<!-- <br/><span class="hint">"Bank Commission is 2%"</span> --></div></button>
+                    <button type="button" id="cash" class="btn_pay_method black" onClick="btn_next('cash')"><div class="center_icon"><img src="images/gen/cash.png"/><br/><br/>Cash</div></button>
+                    <button type="button" id="basatacard" class="btn_pay_method black" onClick="btn_next('open_beecard')"><div class="center_icon"><img src="images/light_mood/basatacard.png"/><br/>Basata Card</div></button>
+                </div>
+            </div>
+            <div id="has_change" style="display:none;">
+                <div class="msg_1">
+                    <span id="text_change"></span>
+                    <span id="msg_non_standard"></span>
+                </div>
+            </div>
+            <div id="beecard_payment_method" style="display: none">
+                <h3>Basata Cards ID</h3>
+                <h3>Total Basata Cards used amount: <b><span id="total_ev_amount_top">80800</span> EGP</b></h3><br/>
+                <div id="add_beecard_ids">
+                    <button type="button" id="add_beecard_id_1" class="black" onClick="add_beecard()"><img class="basata_card_img" src="images/gen/add_basata_card.png"><br/>Add Basata card ID</button>
+                    <button type="button" id="add_beecard_id_2" class="black" onClick="add_beecard()"><img class="basata_card_img" src="images/gen/add_basata_card.png"><br/>Add Basata card ID</button>
+                    <button type="button" id="add_beecard_id_3" class="black" onClick="add_beecard()"><img class="basata_card_img" src="images/gen/add_basata_card.png"><br/>Add Basata card ID</button><br/>
+                    <button type="button" id="add_beecard_id_4" class="black" onClick="add_beecard()"><img class="basata_card_img" src="images/gen/add_basata_card.png"><br/>Add Basata card ID</button>
+                    <button type="button" id="add_beecard_id_5" class="black" onClick="add_beecard()"><img class="basata_card_img" src="images/gen/add_basata_card.png"><br/>Add Basata card ID</button>
+                    <button type="button" id="add_beecard_id_6" class="black" onClick="add_beecard()"><img class="basata_card_img" src="images/gen/add_basata_card.png"><br/>Add Basata card ID</button><br/><br/>
+                </div>
+                <h3 id="has_change_text">Cancelled Basata Card & Change amount: <Span style="color: #E60000;">0</Span> EGP</h3><br />
+                <div  id="btn_makepayment" class="nav_next">
+                    <button type="button"class="next nav_text" onClick="btn_next('close_beecard')">Continue&nbsp;&nbsp;<img class="nav_img_right" src="images/nav/btn_next.png"></button>
+                </div>
+            </div>
+            <div id="content_1" style="display: none">
+                <!-- <div id="bee_card_descr" style="display:none; position:absolute;top:220px;left:11px"><img src="images/what_is_beecard_short.png" /></div> -->
+                <div class="payment_info_full">
+                    <img class="process_bar" src="images/gen/process_bar_pay.png"/>
+                    <div class="step_1_1 active_status">Payer data</div>
+                    <div class="step_2 active_status">Payment</div>
+                    <div class="step_3 faint_status">Completion</div><br/>
+                    <div id="customer_number">01228568886</div>
+                </div><br/>
+                <div id="purchase_amount_value_field" style="display:none">
+                    <div id="due_amount_info">Purchase amount</div>
+                    <div id="purchase_amount_value" style="display:none">
+                        <div id="purchase_amount">10000</div>
+                        <div id="purchase_amount_le"></div>
+                    </div>
+                    <div id="due_amount_value" style="display:none">9999.99</div>
+                </div>
+                <div id="service_charge_value_field" style="display:none">
+                    <div id="sc_amount_info">
+                        <span id="sc_is_amount">Service Charge</span>
+                    </div>
+                    <div id="service_charge_value" style="display:none">0.01</div>
+                    <div id="eqv_sc_value" style="display:none">0.01</div>
+                </div>
+                <div id="total_amount_value_field" style="display:block">
+                    <div id="total_amount_info">To be paid</div>
+                    <div id="total_amount">10000.00<span style="font-size:17px; padding-top:10px"> EGP</span></div>
+                </div>
+                <div id="insert_amount_field">
+                    <h3>Total inserted amount</h3>
+                    <div id="inserted_amount_info">
+                        <div id="inserted_amount">10000.00</div>
+                        <p style="position: absolute;bottom: -15px;right: 15px;" >EGP</p>
+                    </div>
+                </div>
+                <div id="add_beecard">
+                    <h3>Basata Card used amount</h3>
+                    <div id="used_beecard">
+                        <span id="ev_table"><br /><span style="font-size:50px">0</span> EGP</span>
+                    </div>
+                    <button type="button" id="btn_add_beecard" class="black" onClick="btn_next('open_beecard')"><img src="images/gen/add_basata_card.png"/><br/>Add Basata Card</button>
+                </div>
+                <button type="button" class="btn_pay_full nav_text_white" onclick="btn_next('pay_with_card')">Pay Full Amount</button>
+                <button type="button" class="btn_pay_partial nav_text_white" onclick="btn_next('enter_card_amount')">Pay Partial Amount</button>
+                <div>
+                    <h3 id="one_by_one">Insert Money one-by-one</h3>
+                    <img id="insert_cash" src="images/gen/insert_cash.svg"/>
+                </div>
+                <div>
+                    <h3 id="pos_text">POS</h3>
+                    <img id="pos_img" src="images/gen/POS.png"/>
+                </div>
+                <img id="btn_question_mark_1" src="images/gen/btn_question_mark.png" onClick="popup_informs('bqm1')" />
+                <img id="btn_question_mark_2" style="display: none;" src="images/gen/btn_question_mark.png" onClick="popup_informs('bqm2')" />
+                <ul class="ulist" style="display: none;">
+                    <li><span class="bullet"><span class="exclamation">!</span></span> Please note that terminal does not give change</li>
+                    <li><span class="bullet"><span class="exclamation">!</span></span> Only banknotes of 10 EGP and above are accepted </li>
+                    <li><span class="bullet"><span class="exclamation">!</span></span> Must inserted one-by-one</li>
+                    <li><span class="bullet"><span class="exclamation">!</span></span> You can use Basata Card in payment process</li>
+                </ul>
+            </div>
+            <div id="waiting_card_payment" style="display: none">
+                <h2>Please insert your Card,<br/>type your PIN Code,<br/>then press<span style="color: #4FAF21;font-weight:bolder;"> "OK"</h2><br/>
+                <img class="pos_img" src="images/gen/POS.png"/>
+            </div>
+            <div id="card_payment_method_info" style="display: none">
+                <div id="card_popup_countdown" style="display: none">
+                    <h2>Please remove your card</h2>
+                    <div class="count_down">
+                        <div id="count_down">0</div>
+                        <div id="secounds">s</div>
+                    </div>
+                </div>
+                <div id="transaction_success" style="display: none">
+                    <h2>Transaction approved</h2><br/><br/>
+                    <img class="pos_img" src="images/gen/POS.png"/>
+                    <div class="nav_next">
+                        <button type="button" class="next nav_text" onclick="kiosk.Call(CMD_NEXT, PAGE_CONFIRM_PAYMENT)">Confirm&nbsp;&nbsp;<img class="nav_img_right" src="images/nav/btn_next.png"></button>
+                    </div>
+                </div>
+                <div id="transaction_error" style="display: none">
+                    <h2 id="credit_error_descr">Transaction cancelled</h2><br/><br/>
+                    <img class="pos_img" src="images/gen/POS.png"/>
+                    <div class="nav_back">
+                        <button type="button" class="back nav_text" onclick="btn_back('back_to_main')"><img class="nav_img" src="images/nav/btn_back.png">Back</button>
+                    </div>
+                </div>
+            </div>
+            <div id="enter_card_amount" style="display:none">
+                <div class="halfleft">
+                    <img class="process_bar" src="images/gen/process_bar_pay.png"/>
+                    <div class="step_1 active_status">Payer data</div>
+                    <div class="step_2 active_status">Payment</div>
+                    <div class="step_3 faint_status">Completion</div>
+                    <div class="input_no">
+                        <input id="amount_value" class="input_field" type="text"/>
+                        <div class="backspace" onclick="enter_amount('bksp')"><img src="images/gen/btn_backspace.png"/></div>
+                    </div>
+                    <h3 class="h_0">Enter the amount you want to pay:</h3>
+                    <p class="note faint_text"><span class="alert_text">Attention!</span> The payer is responsible for the incorrectly dialed phone number.</p>
+                    <div class="watermark"><img src="images/gen/mark_darkmood.png"></div>
+                </div>
+                <div class="grid_keypad">
+                    <button type="button" onclick="enter_amount('1')" class="grid_key_num red">1</button>
+                    <button type="button" onclick="enter_amount('2')" class="grid_key_num red">2</button>
+                    <button type="button" onclick="enter_amount('3')" class="grid_key_num red">3</button>
+                    <button type="button" onclick="enter_amount('4')" class="grid_key_num red">4</button>
+                    <button type="button" onclick="enter_amount('5')" class="grid_key_num red">5</button>
+                    <button type="button" onclick="enter_amount('6')" class="grid_key_num red">6</button>
+                    <button type="button" onclick="enter_amount('7')" class="grid_key_num red">7</button>
+                    <button type="button" onclick="enter_amount('8')" class="grid_key_num red">8</button>
+                    <button type="button" onclick="enter_amount('9')" class="grid_key_num red">9</button>
+                    <button type="button" class="grid_key_blank"></button>
+                    <button type="button" onclick="enter_amount('0')" class="grid_key_num red"><div class="center_keypad">0</div></button>
+                    <button type="button" onclick="enter_amount('clean')" class="grid_key_num"><div class="center_keypad"><img src="images/gen/red_bin.png"></div></button>
+                </div>
+                <div class="nav_next">
+                    <button type="button" id="continue" class="next nav_text" style="display: none;" onClick="btn_next('calculate_amount')">Next&nbsp;&nbsp;<img class="nav_img_right" src="images/nav/btn_next.png"></button>
+                </div>
+                <div class="nav_back">
+                    <button type="button" class="back nav_text" onClick="btn_back('choose_pay_method')"><img class="nav_img" src="images/nav/btn_back.png">Back</button>
+                </div>
+            </div>
+            <div id="confirm_payment_detail" class="alert_bg" style="display: none">
+                <div class="popup_1">
+                    <img class="alert_img" src="images/gen/alert.png"><br/>
+                    <h2>Payment Details:</h2><br/>
+                    <div id="pay_amount_details">
+                        <div class="pay_amount_infos">Amount</div>
+                        <div class="pay_amount_infos">5000 EGP</div><br/>
+                        <div class="pay_amount_infos">Service charge</div>
+                        <div class="pay_amount_infos">78.05 EGP</div><br/>
+                        <div class="pay_amount_dt_line"></div>
+                        <div class="pay_amount_infos_total">Total amount</div>
+                        <div class="pay_amount_infos_total">5078.05 EGP</div>
+                    </div><br/>
+                    <div class="nav_center_1">
+                        <button type="button" class="confirm nav_text_white" onClick="btn_next('pay_with_card')">Continue</button>
+                    </div>
+                    <div class="nav_center_2">
+                        <button type="button" class="no nav_text_white" onClick="btn_back('choose_pay_method')">Back</button>
+                    </div>
+                </div>
+            </div>
+            <div id="nav_buttons">
+                <div id="nav_home_page_2" class="nav_home">
+                    <button type="button" class="home nav_text" onclick="kiosk.Call(CMD_PREV, PAGE_TOUCH)"><img class="nav_img" src="images/nav/btn_home.png">&nbsp;&nbsp;&nbsp;&nbsp;Home page</button>
+                </div>
+                <div id="nav_back_2" class="nav_back" id="prev">
+                    <button type="button" class="back nav_text"><img class="nav_img" src="images/nav/btn_back.png">Back</button>
+                </div>
+                <div id="next" class="nav_next" id="nav_pay"></div>
+            </div>
+            <!-- <div id="nav_proceed">
+                <div  id="next" class="nav_next">
+                    <button type="button"class="next nav_text">Next&nbsp;&nbsp;<img class="nav_img_right" src="images/nav/btn_next.png"></button>
+                </div>
+                <div id="nav_pay" class="nav_next">
+                    <button type="button"class="pay nav_text_color">Pay&nbsp;&nbsp;<img class="nav_img_right" src="images/nav/btn_next_white.png"></button>
+                </div>
+                <div  id="get_bee_card" class="nav_next">
+                    <button type="button"class="get_bee_card nav_text_white">Get Basata Card&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<img class="nav_img_right" src="images/nav/btn_next_white.png"></button>
+                </div>
+            </div> -->
+        </div>
+    </body>
+</html>

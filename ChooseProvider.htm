@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+        <title>Choose provider</title>
+        <link href="css/style.css"  rel="stylesheet" type="text/css"/>
+        <script type="text/javascript" src="js/jquery.min.js"></script>
+        <script type="text/javascript" src="js/variables.js"></script>
+        <script type="text/javascript" src="js/servicesproperties.js"></script>
+        <script type="text/javascript" src="js/main.js"></script>
+        <script type="text/javascript">
+            $(document).ready(function(){
+                kiosk.Init(PAGE_CHOOSE_PROVIDER);
+            });
+            var suppcode_popup_state = "disable";//move Recovery code to provider page 3-9-2018..AH;
+            var print_ev_receipt_allowed = "false";
+            function init(){
+                popup = document.getElementById("alert_bg_recovery");
+                var icon = document.getElementById("type_icon");
+                var outputText = "";
+                /* if( category_id == MOBILE ){
+                    icon.src="images/light_mood/mobilerecharge.png";
+                    document.getElementById("mobile_cat").style.display="block";
+                    //document.getElementById("container").style.backgroundImage="url('images/bg_mobile.jpg')";
+                } */
+                if( category_id == MOBILE ){
+                    icon.src="images/light_mood/mobilerecharge.png";
+                    document.getElementById("mobile_cat").style.display="block";
+                    outputText = "Mobile Operator!";
+                    //document.getElementById("container").style.backgroundImage="url('images/bg_mobile.jpg')";
+                }else if( category_id == UTILITIES){
+                    icon.src="images/light_mood/utilities.png";
+                    document.getElementById("utilities_cat").style.display="block";
+                    outputText = "Utilities!";
+                }else if( category_id == INTERNET){
+                    icon.src="images/light_mood/dsl.png";
+                    document.getElementById("internet_cat").style.display="block";
+                    outputText = "Internet!";
+                    //document.getElementById("container").style.backgroundImage="url('images/bg_dsl.jpg')";
+                }else if( category_id == MOBILEBILLS){
+                    icon.src="images/light_mood/mobilebill.png";
+                    document.getElementById("mobilebills_cat").style.display="block";
+                    outputText = "Mobile Bill Payment!";
+                    //document.getElementById("container").style.backgroundImage="url('images/bg_dsl.jpg')";
+                }else if( category_id == BEE_SERVICES){
+                    icon.src="images/light_mood/basatacard.png";
+                    document.getElementById("online_ser_cat").style.display="block";
+                    outputText = "Basata Card!";
+                    //document.getElementById("container").style.backgroundImage="url('images/bg_bee.jpg')";
+                }else if( category_id == UNIVERSITIES){
+                    icon.src="images/light_mood/education.png";
+                    document.getElementById("univer_cat").style.display="block";
+                    outputText = "Education!";
+                    //document.getElementById("container").style.backgroundImage="url('images/bg_universities.jpg')";
+                }else if( category_id == LANDLINE){
+                    icon.src="images/light_mood/landline.png";
+                    document.getElementById("landline_cat").style.display="block";
+                    outputText = "Landline!";
+                    //document.getElementById("container").style.backgroundImage="url('images/bg_landline.jpg')";
+                }else if( category_id == DONATION){
+                    icon.src="images/light_mood/donation.png";
+                    document.getElementById("donation_cat").style.display="block";
+                    outputText = "Donation!";
+                    //document.getElementById("container").style.backgroundImage="url('images/bg_donation.jpg')";
+                }else if( category_id == AIRLINES){
+                    icon.src="images/light_mood/tourism.png";
+                    document.getElementById("airlines_cat").style.display="block";
+                    outputText = "Aviation & Tourism!";
+                   // document.getElementById("container").style.backgroundImage="url('images/bg_airlines.jpg')";
+                }else if( category_id == ELECTRICITY){
+                    icon.src="images/light_mood/electricity.png";
+                    document.getElementById("electricity_cat").style.display="block";
+                    outputText = "Electricity Bills!";
+                    //document.getElementById("container").style.backgroundImage="url('images/bg_electricity.jpg')";
+                }else if( category_id == WATER){
+                    icon.src="images/light_mood/water.png";
+                    document.getElementById("water_cat").style.display="block";
+                    outputText = "Water Companies!";
+                    //document.getElementById("container").style.backgroundImage="url('images/bg_water.jpg')";
+                }else if( category_id == ONLINE_SERVICES ){
+                    icon.src="images/light_mood/onlineservices.png";
+                    document.getElementById("online_cat").style.display="block";
+                    outputText = "Online Services!";
+                    //document.getElementById("container").style.backgroundImage="url('images/bg_online.jpg')";
+                }else if( category_id == MOBILE_EVOUCHER ){
+                    icon.src="images/light_mood/mobilevouchers.png";
+                    document.getElementById("mobile_ev_cat").style.display="block";
+                    outputText = "Mobile E-vouchers!";
+                    //document.getElementById("container").style.backgroundImage="url('images/bg_mobile.jpg')";
+                }else if( category_id == GAS){
+                    icon.src="images/light_mood/gas.png";
+                    document.getElementById("gas_cat").style.display="block";
+                    outputText = "Gas Bills!";
+                   // document.getElementById("container").style.backgroundImage="url('images/bg_GAS.jpg')";
+                }else if( category_id == MONTHLY_INSTALLMENT){
+                    icon.src="images/light_mood/installment.png";
+                    document.getElementById("installment_cat").style.display="block"; 
+                    outputText = "Monthly Installments!";                                    //17.06.2020_MONTHLY_INSTALLMENT
+                   // document.getElementById("container").style.backgroundImage="url('images/bg_INSTALLMENT.jpg')";
+                }else if( category_id == ONLINE_GAMES){
+                    icon.src="images/light_mood/onlinegames.png";
+                    document.getElementById("onlinegames_cat").style.display="block";                                     //21.09.2020_ONLINE_GAMES
+                    outputText = "Online Games!";
+                   // document.getElementById("container").style.backgroundImage="url('images/bg_ONLINEGAMES.jpg')";
+                }else if( category_id == TV){                                                                              //13.01.2021_TV
+                    icon.src="images/light_mood/tv.png";
+                    document.getElementById("tv_cat").style.display="block";
+                    outputText = "TV & Streaming!";
+                   // document.getElementById("container").style.backgroundImage="url('images/bg_tv.jpg')";
+                }else if( category_id == TRANSPORTATIONS){                                                                         //19.01.2021_Transportations
+                    icon.src="images/light_mood/transportation.png";
+                    document.getElementById("transportations_cat").style.display="block";
+                    outputText = "Transportation!";
+                   // document.getElementById("container").style.backgroundImage="url('images/bg_transportations.jpg')";
+                }else if( category_id == RECOVERY_PAGE){                                                                         //19.01.2021_Transportations
+                    document.getElementById("enter_suppcode").style.display="block";
+                    /* document.getElementById("commingsoon").style.display="block"; */
+                    icon.src="images/gen/recovery.png";
+                    outputText = "Recovery Card!";
+                   // document.getElementById("container").style.backgroundImage="url('images/bg_transportations.jpg')";
+                }else if( category_id == MICROFINANCE){                                                                         //19.09.2023_Microfinance
+                    document.getElementById("microfinance_cat").style.display="block";
+                    /* document.getElementById("commingsoon").style.display="block"; */
+                    icon.src="images/light_mood/microfinance.png";
+                    outputText = "Microfinance!";
+                   // document.getElementById("container").style.backgroundImage="url('images/bg_transportations.jpg')";
+                }else{
+                    icon.src="images/_.png";
+                    document.getElementById("empty").style.display="block";
+                    //document.getElementById("container").style.backgroundImage="url('images/_.jpg')";
+                }
+                document.getElementById("title").innerHTML = outputText;
+            }
+            //move Recovery code to provider page 3-9-2018..AH;
+            function btn_check_suppcode(){
+                if(suppcode_popup_state == "disable"){
+                    document.getElementById("enter_suppcode").style.display="block";
+                    document.getElementById("alert_bg2").style.display="none";
+                    suppcode_popup_state = "enable";
+                }else{
+                    document.getElementById("enter_suppcode").style.display="none";
+                    /* document.getElementById("alert_bg2").style.display="none"; */
+                    suppcode_popup_state = "disable";
+                }
+            }
+            function btn_check_transaction(){
+                if(support_code.length >= 10 ){
+                    document.getElementById("wait_popup").style.display = "block";
+                    document.getElementById("enter_suppcode").style.display="none";
+                    setTimeout("kiosk.Call(TOOL_CHECK_SUPPCODE_STATUS, 'check_supp_code', support_code)", 100); //ORANGE_EV = 13161;
+                }else{//????
+                    //alert("Please enter the correct Recovery Code.");
+                    $("#error_message").empty();
+                    $("#error_message").text("Please enter the correct Recovery Code.");
+                    document.getElementById("alert_bg_recovery").style.display="block";
+                    document.getElementById("err_mess_btns").style.display="block";
+                }
+            }
+            function key(k){
+                support_code = $("#number").val();
+                if(support_code == null){
+                    support_code = "";
+                }
+                else if(support_code.length < 25){
+                    support_code = support_code + k;
+                    $("#number").val(support_code);
+                }
+            }
+            function cls(){
+                support_code = "";
+                $("#number").val(support_code);
+            }
+            function bksp(){
+                support_code = $("#number").val();
+                if(support_code.length > 0){ 
+                    support_code = support_code.substr(0, support_code.length - 1);
+                    $("#number").val(support_code);
+                }
+            }
+            function done(event, entry_point){
+               // alert("done chaqirildi");
+                switch( event ){
+                    case TOOL_CHECK_SUPPCODE_STATUS:{
+                        document.getElementById("wait_popup").style.display = "none";
+                        document.getElementById("enter_suppcode").style.display = "none";
+                        cls();
+                        document.getElementById("btn_print_cheque").style.display = "none";//transaction_list ichida edi.
+                        transaction_list();
+                    } break;
+                    case TOOL_PRINT_CHEQUE:{
+                        switch (entry_point) {
+                            case 'btnPrintChequeBySuppCode':{
+                                $("#popup_1_2").click( function() {
+                                    //notification('close');
+                                    //btn_check_transaction_state = "deactive";
+                                    kiosk.Call(CMD_PREV, PAGE_TOUCH);
+                                    return false; 
+                                } 
+                                );
+                            } break;
+                        }
+                    }
+                }
+            }
+            // tr_status - SUCCESS, NEW, IN_PROGRESS, ERROR, ABSENT, INSUFFICIENT_FUNDS
+            function transaction(local_id, total_amount, purchase_amount, tr_status, printing_allowed) {
+                this.id          = local_id;
+                this.t_amount    = total_amount;
+                this.p_amount    = purchase_amount;
+                this.status      = tr_status;
+                this.print_allow = printing_allowed;
+            }
+            function transaction_list(){
+                //alert("suppstatus =" + suppstatus);
+                tr_list ="";
+                if( suppstatus == 0 ){
+                    for (i = 0; i < transactions.length; i++) {
+                        id       = transactions[i].id;
+                        t_amount = transactions[i].t_amount;
+                        p_amount = transactions[i].p_amount;
+                        status   = transactions[i].status;
+                        print_allow = transactions[i].print_allow;
+                        if(print_allow == "Y" && status == "SUCCESS" ){
+                            print_ev_receipt_allowed = "true";
+                            //alert("print_ev_receipt_allowed = " + print_ev_receipt_allowed + ";");
+                            print_allow = "not printed";
+                            document.getElementById("btn_print_cheque").style.display = "block";
+                            //document.getElementById("btn_print_cheque").style.backgroundColor = "#EFC936";
+                            //document.getElementById("btn_print_cheque").style.color = "#272425";
+                        }else if(print_allow == "N" && status == "ERROR"){
+            			    print_ev_receipt_allowed = "true";
+                            print_allow = "can't print";
+            				suppstatus_4= "You cannot print the transaction(s) under this Recovery Code, please try again later.";
+                        }else{//"can't print"
+            			    print_ev_receipt_allowed = "true";
+                            print_allow = "printed";
+            				suppstatus_4= "This Recovery Code has been used before.";
+                        }
+                        tr_list = tr_list + "<tr> <td>" + id + " </td><td> " + t_amount + " </td><td> " + p_amount + " </td><td> " + status + " </td><td> " + print_allow + "</td></tr>" ;
+                    }
+                    $("#table_transaction_list").empty();
+                    $("#table_transaction_list").append("<table id='t01'><tr><th>Transaction ID</th><th>Transaction amount</th><th>Purchase amount</th><th>Transaction status</th><th>Printed status</th></tr>" + tr_list + "</table>");
+                    document.getElementById("alert_bg2").style.display="block";
+                }else if( suppstatus !=0 ){
+                    btn_check_suppcode();
+                    document.getElementById("alert_bg_recovery").style.display="block";
+                    document.getElementById("err_mess_btns").style.display="block";
+                    $("#error_message").empty();
+                    if(suppstatus == 1){
+                        $("#error_message").text("Something is wrong. Please try again later.");
+                    }else if(suppstatus == 2){
+                        $("#error_message").text("Recovery Code isn't existing. Please try again later or enter the correct Recovery Code");
+                    }else if(suppstatus == 3){
+                        $("#error_message").text("Technical Error, Please refer back to customer support 16233.");//Service id error )
+                    }else if(suppstatus == 4){
+                        $("#error_message").text(suppstatus_4);//local error )
+                    }     
+                }else{
+                    ;
+                }
+            }
+            function print_cheque(){
+                var logo_file_name = "c:\\kioskapp\\images\\cheque_bee_logo.bmp";
+                var logo_file_name2 = "";//"c:\\kioskapp\\images\\powered_by_bee.bmp";
+                if( print_ev_receipt_allowed == "true"  && !is_Blank(suppstatus_text)){
+                    $('#chequeText').html(suppstatus_text);
+                    if( direction_rtl ){
+                        $('#chequeText').attr('style','direction:rtl');
+                    }else{
+                        $('#chequeText').attr('style','direction:ltr');
+                    }
+                    document.getElementById("alert_bg3").style.display = "block";
+                    document.getElementById("alert_bg2").style.display = "none";
+                    kiosk.Call( 
+                        TOOL_PRINT_CHEQUE
+                        , 'btnPrintChequeBySuppCode'
+                        , $('#chequeText').html()
+                        , $('#chequeText').css('font-family')
+                        , $('#chequeText').css('font-size')
+                        , $('#chequeText').css('line-height')
+                        , $('#chequeText').css('letter-spacing')
+                        , logo_file_name
+                        , logo_file_name2
+                    );
+                } else if (is_Blank(suppstatus_text)){
+                    suppstatus = 3;
+                    transaction_list();
+                } else{
+                    suppstatus = 4;
+                    transaction_list();
+                }
+            }
+        </script>
+        <style>
+            @media print{
+                #container{
+                    display:none;
+                }
+                #cheque{
+                    display:block;
+                    font-size:12px;
+                    color:#000;
+                }
+                #cheque img{
+                    display:block;
+                    font-size:12px;
+                }
+            }
+            @media screen {
+                #cheque{
+                    display:none;
+                }
+            }
+            td{
+                padding: 10px;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="container">
+            <div id="nav_status"><img id="type_icon" src="images/light_mood/mobilerecharge.png" /></div>
+            <h2 id="title">Service Providers</h2>
+            <div id="alert_bg_recovery" align="center" style="display:none"><!-- //move Recovery code to provider page 3-9-2018..AH; -->
+                <div id="popup_1">
+                    <div class="alert_msg_1">
+                        <img class="alert_img" src="images/gen/alert.png">
+                        <br/><br/>
+                        <div id="error_message"></div>
+                        <div class="nav_center">
+                            <button type="button" class="ok nav_text_white" id="err_mess_btns" style="display: none;" onclick="kiosk.Call(CMD_PREV, PAGE_TOUCH)">Ok</button>
+                        </div>          
+                    </div>
+                </div>
+            </div>
+            <div id="wait_popup"  style="display:none">
+                <div id="popup_top">
+                    <div class="alert_msg_top" align="center">
+                        Please wait, service is being verified...<br/>
+                        <img src="images/gen/please_wait.gif"/>
+                    </div>
+                </div>
+            </div>
+            <div id="enter_suppcode" align="center" style="display:none">
+                <div id="popup_suppcode">
+                    <div class="halfleft">
+                        <img class="process_bar" src="images/gen/process_bar.png"/>
+                        <div class="step_1 active_status">Payer data</div>
+                        <div class="step_2 faint_status">Payment</div>
+                        <div class="step_3 faint_status">Completion</div>
+                        <div id="input_no">
+                            <input id="number" class="input_field" type="text"/>
+                            <div id="backspace" onclick="bksp()"><img src="images/gen/btn_backspace.png"/></div>
+                        </div>
+                        <h3 class="h_0">Enter the Recovery Code from your receipt:</h3>
+                        <div id="h_1" style="display:none"></div>
+                        <div id="h_2" style="display:none"></div>
+                        <div id="h_3" style="display:none"></div>
+                        <p class="note faint_text"><span class="alert_text">Attention!</span> The payer is responsible for the incorrectly dialed phone number.</p>
+                        <div class="watermark"><img src="images/gen/mark_darkmood.png"></div>
+                    </div>
+                    <div class="grid_keypad">
+                        <button type="button" id="key_1" onclick="key('1')" class="grid_key_num red">1</button>
+                        <button type="button" id="key_2" onclick="key('2')" class="grid_key_num red">2</button>
+                        <button type="button" id="key_3" onclick="key('3')" class="grid_key_num red">3</button>
+                        <button type="button" id="key_4" onclick="key('4')" class="grid_key_num red">4</button>
+                        <button type="button" id="key_5" onclick="key('5')" class="grid_key_num red">5</button>
+                        <button type="button" id="key_6" onclick="key('6')" class="grid_key_num red">6</button>
+                        <button type="button" id="key_7" onclick="key('7')" class="grid_key_num red">7</button>
+                        <button type="button" id="key_8" onclick="key('8')" class="grid_key_num red">8</button>
+                        <button type="button" id="key_9" onclick="key('9')" class="grid_key_num red">9</button>
+                        <button type="button" class="grid_key_blank"></button>
+                        <button type="button" id="key_0" onclick="key('0')" class="grid_key_num red"><div class="center_keypad">0</div></button>
+                        <button type="button" id="key_clear" onclick="cls()" class="grid_key_num"><div class="center_keypad"><img src="images/gen/red_bin.png"></div></button>
+                    </div>
+                    <div class="nav_next">
+                        <button type="button" class="next nav_text" onclick="btn_check_transaction()">Next&nbsp;&nbsp;<img class="nav_img_right" src="images/nav/btn_next.png"></button>
+                    </div>
+                    <div class="nav_back">
+                        <button type="button" class="back nav_text" onclick="btn_check_suppcode()"><img class="nav_img" src="images/nav/btn_back.png">Back</button>
+                    </div>
+                </div>
+            </div>
+            <div id="alert_bg2" align="center" style="display:none">
+                <div id="popup_tr_list_from_suppcode">
+                    <div class="alert_msg_r">
+                        <img class="alert_img" src="images/gen/alert.png"><br/>
+                        You entered Recovery Code contain the following transaction's:
+                        <br/><br/><br/>
+                        <div id="table_transaction_list"></div><br/>
+                        For any transaction error, please refer back to customer support 16233 <br/>
+                        <div class="nav_center_1_wide">
+                            <button type="button" class="confirm_wide nav_text_white" id="btn_print_cheque" onclick="print_cheque()">Print receipt</button>
+                        </div>
+                        <div class="nav_center_2_wide">
+                            <button type="button" class="no_wide nav_text_white" id="btn_cancel_print" onclick="btn_check_suppcode()">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="alert_bg3" align="center" style="display:none">
+                <div id="popup_1_2" >
+                    <div class="alert_msg_1">
+                        <img class="alert_img" src="images/gen/alert.png"><br/>
+                        Please press here to print your receipt and keep it as reference.<br/><br/>
+                        <img src="images/gen/printer.svg" style="height: 200px; text-align: center;" /><br/>
+                        <div class="nav_center">
+                            <button type="button" class="ok nav_text_white" id="finish" onclick="kiosk.Call(CMD_PREV, PAGE_TOUCH)">Finish</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="content_1">
+                <div id="nav_logo"><img src="images/logo/basata_logo2.png"/></div>
+                <h1 class="welcome_text"><span class="basata_word">Basata</span>&nbsp; Self-Service terminal</h1>
+                <div class="nav_home">
+                    <button type="button" class="home nav_text" onclick="kiosk.Call(CMD_PREV, PAGE_TOUCH)"><img class="nav_img" src="images/nav/btn_home.png">&nbsp;&nbsp;&nbsp;&nbsp;Home page</button>
+                </div>
+                <div class="nav_back">
+                    <button type="button" class="back nav_text" onclick="kiosk.Call(CMD_PREV, PAGE_CHOOSE_CATEGORY)"><img class="nav_img" src="images/nav/btn_back.png">Back</button>
+                </div>
+                <h1 id="commingsoon" style="display: none;">COMMING SOON !!!</h1>
+                <div class="main_container" id="utilities_cat" style="display: none;">
+                    <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, ELECTRICITY)"><div class="center_icon"><img src="images/light_mood/electricity.png"/><br/>Electricity Bills</div></button>
+                    <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, GAS)"><div class="center_icon"><img src="images/light_mood/gas.png"/><br/>Gas Bills</div></button>
+                    <button type="button" class="main_item black" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, WATER)"><div class="center_icon"><img src="images/light_mood/water.png"/><br/>Water Companies</div></button>
+                </div>
+                <div class="main_container" id="mobile_cat" style="display: none;">
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_VODAFONE_RECHARGE)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377153.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_ORANGE_RECHARGE)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377155.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_ETISALAT_RECHARGE)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377154.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_WE_RECHARGE)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377172.png"/></div></button>
+                </div>
+                <div class="main_container" id="mobilebills_cat" style="display: none;">
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_ORANGE_BILLS)"><div class="center_icon"><img class="img"  src="images/logo_providers/logo_377073.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_VODAFONE_BILLS)"><div class="center_icon"><img class="img"  src="images/logo_providers/logo_377076.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_ETISALAT_BILLS)"><div class="center_icon"><img class="img"  src="images/logo_providers/logo_377072.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_WE_BILLS)"><div class="center_icon"><img class="img"  src="images/logo_providers/logo_377180.png"/></div></button>
+                </div>
+                <div class="main_container" id="internet_cat" style="display: none;">
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_WE_HOME_INTERNET)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377091.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_VODAFONE_ADSL)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377087.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_ORANGE_ADSL)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377074.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_ETISALAT_ADSL)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377092.png"/></div></button>
+                    
+                </div>
+                <div class="main_container" id="landline_cat" style="display: none;">
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_WE_LANDLINE)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377132.png"/></div></button>
+                </div>
+                <div class="main_container" id="online_ser_cat" style="display: none;">
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_BEE_CARD)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377109.png"/></div></button>
+                </div>
+                <div class="main_container" id="donation_cat" style="display: none;">                                                                  <!-- Donation 14-04-2021 -->
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_BCFE)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377149.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_SHEFAA_AL_ORMAN_HOSPITAL)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378470.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_OYOUN_MISR_ASSOCIATION)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377196.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_NEW_NATIONAL_CANCER_INSTITUTE_500500)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377217.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_FAYOUM_ONCOLOGY_CENTER)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378231.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_AL_SONDOS_FOUNDATION_FOR_SPECIAL_ABILITIES_ORPHANS)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378469.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_57357_HOSPITAL)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378269.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_LIFE_MAKERS)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378471.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_TAHYA_MISR)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377136.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_BAIT_EL_ZAKAT)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377152.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_AL_ORMAN_ASSOCIATION)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377156.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_FOOD_BANK)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377179.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_RELIEF_AND_EMERGENCY_FOUNDATION)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377163.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_ARAB_MEDICAL_UNION_RELIEF_AND_EMERGENCY_COMMITTEE)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378187.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_NABAA_EL_HAYAT)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377177.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_MISR_ELKHEIR_FOUNDATION)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377165.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_AHL_MASR_FOUNDATION)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378180.png"/></div></button>
+                </div>
+                <div class="main_container" id="univer_cat" style="display: none;">                                                                  <!-- University 26-04-2021 -->
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_CAIRO_UNIVERSITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377119.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_AIN_SHAMS_UNIVERSITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377120.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_SOUTH_VALLEY_UNIVERSITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377123.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_SUEZ_CANAL_UNIVERSITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377122.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_MANSOURA_UNIVERSITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377121.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_BRILLIANCE_ACADEMY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377190.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_DFA)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377222.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_MINISTRY_OF_EDUCATION)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378263.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_BENI_SUEF_UNIVERSITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378266.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_JAPANESE_UNIVERSITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378265.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_EL_MONUFIA_UNIVERSITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378245.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_DUMMIAT_UNIVERSITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378239.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_MADEENET_EL_SADAT_UNIVERSITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378238.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_ZAGAZIG_UNIVERSITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378237.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_TANTA_UNIVERSITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378236.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_SOHAG_UNIVERSITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378235.png"/></div></button>
+                    <!-- <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_PORTSIDE_UNIVERSITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378234.png"/></div></button> -->
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_BANHA_UNIVERSITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378240.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_ALEX_UNIVERSITY_MATROH)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378243.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_ALEX_UNIVERSITY_FACULTY_OF_ENGINEERING)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378242.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_ALEX_UNIVERSITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378241.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_HELWAN_UNIVERSITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378233.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_GENIUS_DOME_INTERNATIONAL_SCHOOL)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378494.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_AL_AZHAR_UNIVERSITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378499.png"/></div></button>
+                </div>
+                <div class="main_container" id="airlines_cat" style="display: none;">
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_EGYPTAIR)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377134.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_FLYINCOM)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377158.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_TRAVEL_START)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377150.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_AGAZA_CLICK)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377191.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_AL_RABIE_TOURS)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377178.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_CLUB_WORLD)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377214.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_EL_MAHROUSA)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377193.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_NESMA_AIRLINES)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377175.png"/></div></button>
+                </div>
+                <div class="main_container" id="electricity_cat" style="display: none;">
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_SOUTH_CAIRO_ELECTRICITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377130.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_NORTH_CAIRO_ELECTRICITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377161.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_SOUTH_DELTA_ELECTRICITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377166.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_NORTH_DELTA_ELECTRICITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377167.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_ALEXANDRIA_ELECTRICITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377164.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_BEHERA_ELECTRICITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377162.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_CANAL_ELECTRICITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377170.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_MIDDLE_EGYPT_ELECTRICITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377169.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_UPPER_EGYPT_ELECTRICITY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377168.png"/></div></button>
+                </div>
+                <div class="main_container" id="water_cat" style="display: none;">
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_ALEXANDRIA_WATER_COMPANY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377173.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_6TH_OCTOBER_CITY_WATER_COMPANY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378257.png"/></div></button>           <!-- new_water_services_10-1-2021 -->
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_BADR_WATER_COMPANY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378254.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_BEHIRA_WATER_COMPANY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378250.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_KAFR_ELSHEIKH_WATER_COMPANY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378249.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_MARSA_MATROUH_WATER_COMPANY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377207.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_NORTH_SINAIWATER_COMPANY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378248.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_OBOUR_CITY_WATER_COMPANY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378255.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_SHOROUK_CITY_WATER_COMPANY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378256.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_SOHAG_WATER_COMPANY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378253.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_ZAYED_WATER_COMPANY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378252.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_SOUTH_SINAIWATER_COMPANY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378247.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_CAIRO_WATER_COMPANY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378259.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_10TH_OF_RAMDAN_WATER_COMPANY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378251.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_MOUNOFIA_WATER_COMPANY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378258.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_SUEZ_CANAL_WATER_COMPANY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378246.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_GIZA_WATER)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378268.png"/></div></button>
+                </div>
+                <div class="main_container" id="online_cat" style="display: none;">
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_SKYPE)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377135.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_WEBSITES)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377145.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_ITUNES)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377107.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_RAZER_RIXTY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377141.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_DIXIPAY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377113.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_AMAZON)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377137.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_EBAY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377138.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_EASY_PAY_4_NET)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377148.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_GREEN_MIND)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377146.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_MEMORIES_MAKER)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377199.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_EDULEGEND)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377200.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_HADER)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377219.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_CASHU)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377085.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_SOUQ_ELMOBILE)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378601.png"/></div></button>
+                </div>
+                <div class="main_container" id="mobile_ev_cat" style="display: none;">
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_VODAFONE_CARDS)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377098.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_ORANGE_CARDS)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377099.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_ETISALAT_CARDS)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377100.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_WE_CARDS)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377171.png"/></div></button>
+                    <!-- <button type="button" class="main_item" onclick="btn_check_suppcode()"><div class="center_icon"><img class="img" src="images/gen/recovery.png"/></div></button> -->
+                </div>
+                <div class="main_container" id="gas_cat" style="display: none;">
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_PETROTRADE_GAS_BILL)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377176.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_GASTEC)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378262.png"/></div></button>     <!-- 12.01.2021_Gas -->
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_TAQA)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378264.png"/></div></button>
+                </div>
+                <div class="main_container" id="installment_cat" style="display: none;">
+                    <!-- <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_RAWAJ)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378954.png"/></div></button> -->
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_SOUHOOLA)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378600.png"/></div></button>
+                    <!-- <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_EL_FAYED_GROUP)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378602.png"/></div></button> -->
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_SHAHRY)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377220.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_CONTACT)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378968.png"/></div></button>
+                </div>
+                <div class="main_container" id="onlinegames_cat" style="display: none;">
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_PUBG_MOBILE)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377229.png"/></div></button>            <!-- 21.09.2020_Online_Games -->
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_WOLFTEAM_ARABIC)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377114.png"/></div></button>            <!-- 13.03.2021_Online_Games -->
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_FORTNITE)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378349.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_MINECRAFT)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378348.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_ROBLOX)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378346.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_WORLD_OF_WARCRAFT_WOW_EUROPEAN_SERVER)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377131.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_ZYNGA)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377105.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_NINTENDO_ESHOP)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377142.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_FREE_FIRE)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377231.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_RAPPELZPPELZ)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377139.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_GAMES_2_EGYPT)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378351.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_KARMA_COINS)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377143.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_STEAM_CARD)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377144.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_FORSAN_AL_MAJD)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377125.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_PLAYSTATION_CARDS)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377103.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_XBOX)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377104.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_MOBILE_LEGENDS)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378347.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_CONQUER)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377140.png"/></div></button>
+                </div>
+                <div class="main_container" id="tv_cat" style="display: none;">
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_BEIN_SPORTS)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377183.png"/></div></button>                  <!-- 13.01.2021_TV -->
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_SHAHID_VIP)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378217.png"/></div></button>     
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_BLUTV_LEVANT)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378350.png"/></div></button>
+                </div>
+                <div class="main_container" id="transportations_cat" style="display: none;">
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_CAREEM)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378409.png"/></div></button>                  <!-- 19.01.2021_Transportations -->
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_CHAPEAU_TM)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378410.png"/></div></button>     
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_GO_BUS)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377216.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_GOOANDBACK)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_377159.png"/></div></button>
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_OTOBEESY_ASSEMA)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378232.png"/></div></button>     
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_GOLDEN_HORSE)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378216.png"/></div></button>
+                </div>
+                <div class="main_container" id="microfinance_cat" style="display: none;">
+                    <button type="button" class="main_item" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_TAMWEELY_MICROFINANCE)"><div class="center_icon"><img class="img" src="images/logo_providers/logo_378345.png"/></div></button>
+                </div>
+            </div>
+        </div>
+        <div id="cheque">
+            <img id="cheque_logo" src="images/cheque_bee_logo.bmp"/><br/>
+            <span id="chequeText"> </span>
+        </div>
+    </body>
+</html>

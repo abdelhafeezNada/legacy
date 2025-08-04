@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-type" content="text/html; charset=UTF-8"/>
+        <title>Enter Cassette number</title>
+        <link href="css/style.css" rel="stylesheet" type="text/css"/>
+        <script type="text/javascript" src="js/jquery.min.js"></script>
+        <script type="text/javascript">
+            $(document).ready(function() {
+                hideMessage();
+            });
+            var cassette_num = "";
+            var nav_next = "next";
+            var nav_back = "back";
+            var nav_popup = "popup";
+            var on = "on";
+            var off = "off";
+            const mult = [
+                    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+                    [1, 2, 3, 4, 0, 6, 7, 8, 9, 5],
+                    [2, 3, 4, 0, 1, 7, 8, 9, 5, 6],
+                    [3, 4, 0, 1, 2, 8, 9, 5, 6, 7],
+                    [4, 0, 1, 2, 3, 9, 5, 6, 7, 8],
+                    [5, 9, 8, 7, 6, 0, 4, 3, 2, 1],
+                    [6, 5, 9, 8, 7, 1, 0, 4, 3, 2],
+                    [7, 6, 5, 9, 8, 2, 1, 0, 4, 3],
+                    [8, 7, 6, 5, 9, 3, 2, 1, 0, 4],
+                    [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+                ],
+                perm = [
+                    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+                    [1, 5, 7, 6, 2, 8, 3, 0, 9, 4],
+                    [5, 8, 0, 3, 7, 9, 6, 1, 4, 2],
+                    [8, 9, 1, 6, 0, 4, 3, 5, 2, 7],
+                    [9, 4, 5, 3, 1, 2, 6, 8, 7, 0],
+                    [4, 2, 8, 6, 5, 7, 3, 9, 0, 1],
+                    [2, 7, 9, 3, 8, 0, 6, 4, 1, 5],
+                    [7, 0, 4, 6, 9, 1, 3, 2, 5, 8]
+                ],
+                inv = [0, 4, 3, 2, 1, 5, 6, 7, 8, 9];
+
+            function CheckSumValidate(number) {
+                var ti = number.length;
+                var tj = 0;
+                var tx = 0;
+
+                while (ti--) {
+                    var td = +number[ti]
+                    if (td != td) {
+                        return false
+                    }
+                    tx = mult[tx][perm[(tj++ % 8)][td]]
+                }
+                return tx == 0
+            }
+
+            function hideMessage() {
+                $("#alert_bg").hide();
+                cls();
+            }
+            function show_message() {
+                //$("#error_cassette_number").text(cassette_num);
+                // document.getElementById("alert_bg").style.display="block";
+            }
+
+            function key(k) {
+                cassette_num = $("#cassette_number").val();
+                if (cassette_num == null)
+                    cassette_num = "";
+                if (cassette_num.length < 11) {
+                    cassette_num = cassette_num + k;
+                    $("#cassette_number").val(cassette_num);
+                }
+                enableNext();
+            }
+
+            function cls() {
+                cassette_num = "";
+                $("#cassette_number").val(cassette_num);
+                enableNext();
+            }
+
+            function bksp() {
+                cassette_num = $("#cassette_number").val();
+                if (cassette_num.length > 0) {
+                    cassette_num = cassette_num.substr(0, cassette_num.length - 1);
+                    $("#cassette_number").val(cassette_num);
+                }
+                enableNext();
+            }
+
+            function enableNext(f) {
+                next = document.getElementById("next");
+                if (cassette_num.length < 11)
+                    /* next.src = "images/none.png"; */
+                    $("#next").hide();
+                else
+                    /* next.src = "images/btn_next_yellow.png"; */
+                    $("#next").show();
+            }
+
+            function btn(nav, cmd) {
+                if (nav == nav_next) {
+                    if (cmd == "check_cassette_num") {
+                        if (cassette_num.length >= 11) {
+                            if (CheckSumValidate(cassette_num) == true) {
+                                btn(nav_next, "conf_enter_cass");
+                            } else {
+                                $("#error_cassette_number").text(cassette_num);
+                                $("#alert_bg").show();
+                            }
+                        }
+                    } else if (cmd == "conf_enter_cass") {
+                        kiosk.Call(CMD_NEXT, PAGE_ENTER_DOCUMENT_NUMBER, cassette_num)
+                    } else {
+                        console.error("Something goes wrong. cmd = " + cmd + ";");
+                    }
+                } else if (nav == nav_back) {
+                    if (cmd == "main") {
+                        kiosk.Call(CMD_PREV, PAGE_TOUCH);
+                    } else {
+                        console.error("Something goes wrong. cmd = " + cmd + ";");
+                    }
+                } else {
+                    console.error("Something goes wrong. nav = " + nav + ";");
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <div id="container">
+            <div id="nav_logo"><img src="images/logo/basata_logo2.png"/></div>
+            <div id="alert_bg" onclick="hideMessage();">
+                <div id="popup_1">
+                    <img class="alert_img" src="images/gen/alert.png"><br/>
+                    <div class="alert_msg_2">
+                        <h3>Cassette number below is not verified!</h3>
+                    </div>
+                    <span style="clear:both">
+                        <div style="color:black;font-size: 30px;">
+                            <div>Cassette number:</div>
+                            <div id="error_cassette_number">[123456]</div>
+                        </div>
+                    </span>
+                    <div class="nav_center">
+                        <button type="button" class="ok nav_text_white" onclick="hideMessage();">Ok</button>
+                    </div>
+                </div>
+            </div>
+            <div id="content_2">
+                <div id="encashier">
+                    <h1>Please enter <span class="alert_text">Cassette ID</span> then "next"</h1>
+                </div>
+                <div class="halfleft">
+                    <img class="process_bar" src="images/gen/process_bar.png"/>
+                    <div class="step_1 active_status">Cassette ID</div>
+                    <div class="step_2 faint_status">Document ID</div>
+                    <div class="step_3 faint_status">Encashment</div>
+                    <div id="input_no">
+                        <input id="cassette_number" class="input_field" type="text"/>
+                        <div id="backspace" onclick="bksp()"><img src="images/gen/btn_backspace.png"/></div>
+                    </div>
+                    <h3 class="h_0">Enter the cassette ID:</h3>
+                    <div id="h_1" style="display:none"></div>
+                    <div id="h_2" style="display:none"></div>
+                    <div id="h_3" style="display:none"></div>
+                    <p class="note faint_text"><span class="alert_text">Attention!</span> The encashier is responsible for the incorrectly data entered.</p>
+                    <div class="watermark"><img src="images/gen/mark_darkmood.png"></div>
+                </div>
+                <div class="grid_keypad">
+                    <button type="button" id="key_1" onclick="key('1')" class="grid_key_num red">1</button>
+                    <button type="button" id="key_2" onclick="key('2')" class="grid_key_num red">2</button>
+                    <button type="button" id="key_3" onclick="key('3')" class="grid_key_num red">3</button>
+                    <button type="button" id="key_4" onclick="key('4')" class="grid_key_num red">4</button>
+                    <button type="button" id="key_5" onclick="key('5')" class="grid_key_num red">5</button>
+                    <button type="button" id="key_6" onclick="key('6')" class="grid_key_num red">6</button>
+                    <button type="button" id="key_7" onclick="key('7')" class="grid_key_num red">7</button>
+                    <button type="button" id="key_8" onclick="key('8')" class="grid_key_num red">8</button>
+                    <button type="button" id="key_9" onclick="key('9')" class="grid_key_num red">9</button>
+                    <button type="button" class="grid_key_blank"></button>
+                    <button type="button" id="key_0" onclick="key('0')" class="grid_key_num red">0</button>
+                    <button type="button" id="key_clear" onclick="cls()" class="grid_key_num"><img src="images/gen/red_bin.png"></button>
+                </div>
+                <div id="nav_buttons">
+                    <div class="nav_next">
+                        <button type="button" id="next" class="next nav_text" style="display: none;" onclick="btn(nav_next, 'check_cassette_num')">Next&nbsp;&nbsp;<img class="nav_img_right" src="images/nav/btn_next.png"></button>
+                    </div>
+                    <div class="nav_back">
+                        <button type="button" id="prev" class="back nav_text" onclick="kiosk.Call(CMD_PREV, PAGE_TOUCH)"><img class="nav_img" src="images/nav/btn_back.png">Back</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

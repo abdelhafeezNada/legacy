@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="380" height="189" viewBox="0 0 380 189">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="Rectangle_1" data-name="Rectangle 1" width="380" height="189"/>
+    </clipPath>
+    <pattern id="pattern" preserveAspectRatio="none" width="100%" height="100%" viewBox="0 0 88 100">
+      <image width="88" height="100" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFgAAABkCAYAAAACLffiAAAACXBIWXMAAAsSAAALEgHS3X78AAAFUElEQVR4nO2dy3HjRhBAe1l7J6+8GPLBuEoZiI5g5QhWG4GVgRWCNgJrM6AiMDcCU1deLFyMqxCBXEN3cyHiN59uoAHMq9KFlPB5mpoZ9DR6Pry9vYEteZJeAMANAGzwZ2n9x/p4BoBXANgBwH6dHbYSV2glOE9SI/MeAK7VawvjCQC26+zwyHXAVsHYYh9nIPacAgAezM86O7yGHKhRcJ6kNyh3zN1AKAVKvvc9Tq3gPElvAeDPAW9MG6a/vl1nh73rdS3OP4hya7kEgL/zJL1z/cN3LRgHs7+kr3bkfFtnh1vbWzgJzpN0BQAvM+9zbbGWXO4iHqJcaz7nSWo1lTu2YJyO/aPj2kfF13V2aO2XqQV7T0Nmzu84nW2EWvBr7B68MXPli6YHkgX+B6Jcf5b4QFaL6SKuRnhT2viEU9wKC4yKRcKpHccqT3IRb67zJK30BosZRsokqUzZYgvmpTJli4J5WZ4PdlEwP1GwMO8GuiiYnyhYmKR8+ChYmChYgPJMIgoWJgoWJgoWJgoWYJ0ddnTUuQnOAOALAPwMAL+a1WGhc5z4KHACrZjsnE1pacekKOzyJN0xJ9q8y/6ZSws+l3sCMym/MJ7rXRrsHAQ3yiUYJRdzE9wpl2CS/Hh+rikLtpZLBEou6tblpirYWS4RIPm+7nxTFOwtl/CQ/LTODg91X0xNcLBcwkHyMTm76cspCWaTS1hI7jznVASzyyVaJFudcwqCxeQSNZKtzzl2weJyiZLkAl+IsTrnh39/+sX+VU9dOMvFlQaTfbPCj3Yc78K1MVbBPnJNC/xc81WBx3J+RcuGMXYRnHIB83t3dYl7HIxNMLdcQkzymARLySVEJI9FsLRcgl3yGAT3JZdglaxdcN9yCTbJmgUPJZdgkaxZ8N2AcolgyVoFF+Xcgi6E5BJBkrUKtn6qEpZLeEvWKtjqRnqSS3hJ1ip4iZVXGulZ7um6XCVrHuQemm5kILmEk+QxRNO+lpI5Vhhu1PDypFUUTkpwhrlfKywopAmq+MdxbZ2SuQVnGO0/TbGwmspWgehnnFuXr+0KSxGEXFurZE7BjYUpsODSbkDJjU+FeG3787eDHGmUzDnINS694OcbvNG+aX3kxs9DS+o0Dnycglurlw4k2TaewVF5lSRflD/kFPzS9Qs9S3bJrORa9DSSt9jtHOEUbFU5pSfJTpG4pnIwnlyW60ZwCrau6ygs2SdXwrkmZQd/UFfBKfjathoeyEn2iSEbuZ8Yr4E4DpwSDxpOxTMZp3A+ciUrzR6nrRKxCOu6jsDXkrXJBRzwNlLBnj4la5RLiAmGniRrlmu4kg5XSkrWLtew6iMeLCF5DHINl30F3H0l171L/H0kco/0HXB3msLBj3AnBVFeXNNMBy76nw2xouEs2RcFOyp8H2JNzqm78EXLdhVDLXqKSla0F8h+yFVlEcnKNlp5GXrZnlWywl1sBm3BBItkjVsEmQVWLYknQZKV7r9k9qZTldnjJVnx5lbHdT5tqVNOkhXLLbQKBlvJyrdl29KjvNbkv1bJI9jz7pRnoTm78ii5vAQO/8u9Vy7XbCB1SmEwsYi9wgS9MuVSWZvAFCdpKuljHzHTUDPLAXOBXamUOVjgim4knG91m18vmPKy5s5zUwh2gQHsbO6GAnhuSxuLOyKG0bk2WN6VVvtsQhvOVaducZoR6cbMda+cqk5hX8ydZTg1zFj1W9dOtGUqe9vHrddrKXDfaecKVRXB8OPtm63yp6Y+8BZL1Aom8Ln/boa71j5hRCx4paVVMIHdxg0mgEytVZvZgAnOmDFo51JGoRMA+A+KgNoGxCJ4uwAAAABJRU5ErkJggg=="/>
+    </pattern>
+  </defs>
+  <g id="Artboard_3" data-name="Artboard – 3" clip-path="url(#clip-path)">
+    <g id="Untitled-1" transform="translate(-2903.879 -2682.368)">
+      <g id="printer" transform="translate(2157 2249.868)">
+        <path id="Path_1" d="M1098.91,460.54H768.99a12.05,12.05,0,0,1-12.05-12.05h0a12.049,12.049,0,0,1,12.042-12.05H1098.91a12.046,12.046,0,0,1,12.05,12.03v.02h0a12.044,12.044,0,0,1-12.05,12.05Z" fill="#2f4d7c"/>
+        <g id="Group_1">
+          <path id="Path_2" d="M1098.91,460.54H768.99a12.05,12.05,0,0,1-12.05-12.05h0a12.049,12.049,0,0,1,12.042-12.05H1098.91a12.046,12.046,0,0,1,12.05,12.03v.02h0a12.044,12.044,0,0,1-12.05,12.05Z" fill="#272425"/>
+          <g id="Group_7429" data-name="Group 7429" transform="translate(-9.5 -6.5)">
+            <path id="Path_3-2" d="M1108.42,470.99H778.5a16,16,0,1,1-.25-31.99h330.17a16,16,0,0,1,0,31.99ZM778.5,446.89a8.1,8.1,0,1,0,0,16.21h329.92a8.105,8.105,0,0,0,0-16.21Z" fill="#e60000"/>
+          </g>
+        </g>
+      </g>
+      <g id="receipt">
+        <rect id="Rectangle_1130" width="270.77" height="97.3" transform="translate(2954 2690.25)" fill="#f28f00" opacity="0.3"/>
+        <path id="Path_4" d="M2961.74,2837.7l7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.74-7.86v-42.35H2954v42.35Z" fill="#f28f00" opacity="0.3"/>
+        <path id="Path_5" d="M2963.74,2836.68l7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.98-8.1,7.98,8.1,7.74-7.86v-42.35H2956v42.35Z" fill="#fff"/>
+        <rect id="Rectangle_1131" width="270.77" height="86" transform="translate(2956 2705.25)" fill="#fff"/>
+        <rect id="Rectangle_1132" width="270.77" height="17.41" transform="translate(2956 2690.25)" fill="#7c7c79"/>
+        <text id="Purchase_amount:_xx_EGP" data-name="Purchase amount: xx EGP" transform="translate(2968.389 2742.664)" font-size="14" font-family="SegoeUI, Segoe UI"><tspan x="0" y="0">Purchase amount: xx EGP</tspan></text>
+        <text id="_" data-name="********************************" transform="translate(2968.389 2759.664)" font-size="14" font-family="SegoeUI, Segoe UI"><tspan x="0" y="0">********************************</tspan></text>
+        <text id="E-Voucher_Details:" data-name="E-Voucher Details:" transform="translate(2968.389 2776.664)" font-size="14" font-family="SegoeUI, Segoe UI"><tspan x="0" y="0">E-Voucher Details:</tspan></text>
+        <text id="PIN_Code:_xxxx-xxxx-xxxx-xxxx" data-name="PIN Code: xxxx-xxxx-xxxx-xxxx" transform="translate(2968.389 2793.664)" font-size="14" font-family="SegoeUI, Segoe UI"><tspan x="0" y="0">PIN Code: xxxx-xxxx-xxxx-xxxx</tspan></text>
+        <text id="Serial_no._12345678901234" data-name="Serial no. 12345678901234" transform="translate(2968.389 2810.664)" font-size="14" font-family="SegoeUI, Segoe UI"><tspan x="0" y="0">Serial no. 12345678901234</tspan></text>
+        <text id="_2" data-name="********************************" transform="translate(2968.389 2827.664)" font-size="14" font-family="SegoeUI, Segoe UI"><tspan x="0" y="0">********************************</tspan></text>
+        <rect id="Asset_91" data-name="Asset 91" width="26" height="30" transform="translate(3060.879 2646.368)" fill="url(#pattern)"/>
+        <rect id="Asset_91-2" data-name="Asset 91" width="16" height="20" transform="translate(2968.879 2709.368)" fill="url(#pattern)"/>
+      </g>
+      <rect id="shadow" width="270.77" height="17.41" transform="translate(2956 2690.25)" opacity="0.3"/>
+      <rect id="Rectangle_1157" data-name="Rectangle 1157" width="298" height="7.8" transform="translate(2939.879 2682.368)" fill="#e60000"/>
+    </g>
+  </g>
+</svg>

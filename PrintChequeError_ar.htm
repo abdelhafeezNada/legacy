@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+        <title>Print cheque</title>
+        <link href="css/style_ar.css" rel="stylesheet" type="text/css" />
+        <script type="text/javascript" src="js/jquery.min.js"></script>
+        <script type="text/javascript" src="js/variables.js"></script>
+        <script type="text/javascript" src="js/servicesproperties.js"></script>
+        <script type="text/javascript" src="js/main.js"></script>
+        <script type="text/javascript">
+            $(document).ready(function() {
+            //init();
+            kiosk.Init(PAGE_PRINT_CHEQUE_ERROR);
+            });
+            function init() {
+                /* document.getElementById("container").style.backgroundImage="url('images/bg_please_wait.jpg')"; */
+                set_cheque_logo();
+                set_service_icon('print_cheque_error','ar');
+                /* set_service_icon('print_cheque','en'); */
+                $("#chequeText").html(cheque_text);
+                if (direction_rtl) {
+                    $("#chequeText").attr("style", "direction:rtl");
+                } else {
+                    $("#chequeText").attr("style", "direction:ltr");
+                }
+                printCheque();
+            }
+            function printCheque() {
+                setTimeout(printChequeWithTimeout, 1000); //timeout
+            }
+            function set_cheque_logo() {
+                var cheque = document.getElementById("cheque_logo");
+                cheque.src = "images/logo/cheque_basata_logo.bmp";
+            }
+            function printChequeWithTimeout() {
+                var logo_file_name;
+                var logo_file_name2;
+                logo_file_name = "c:\\kioskapp\\images\\logo\\cheque_basata_logo.bmp",
+                    logo_file_name2 = ""; //c:\\kioskapp\\images\\powered_by_bee.bmp";
+                    kiosk.Call(CMD_NEXT, PAGE_PRINT_CHEQUE
+				, $("#chequeText").html()
+				, $("#chequeText").css("font-family") 
+				, 55 //$("#chequeText").css("font-size") // must edit this line!!!
+				, $("#chequeText").css("line-height")
+				, $("#chequeText").css("letter-spacing")
+				, logo_file_name, logo_file_name2
+				);
+            }
+            function set_onclick_timeout() {
+                setTimeout(set_onclick, 2000)
+            }
+            function set_onclick() {
+                kiosk.Call(CMD_PREV, PAGE_TOUCH)
+            }
+            function close_button() {
+                $("#donation_ramadan").hide();
+            }
+        </script>
+        <style type="text/css">
+            @media print {
+                #container_4 {
+                    display: none;
+                }    
+                #cheque {
+                    display: block;
+                    font-size: 18px;
+                    font-weight: 900;
+                    color: #000;
+                }    
+                #cheque img {
+                    display: block;
+                    font-size: 18px;
+                    font-weight: 900;
+                }
+            }    
+            @media screen {
+                #cheque {
+                    display: none;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div id="container_4">
+            <div id="content_1" onclick="set_onclick_timeout()">
+                <div id="nav_logo"><img src="images/logo/basata_logo2.png"/></div>
+                <h1 class="welcome_text"><span class="basata_word">بساطة</span>&nbsp; ماكينة الدفع الذاتي</h1>
+                <div id="nav_status"><img id="type_icon" src="images/gen/logo_vodafone.png" /></div>
+                <div class="sel_ser">
+                    <h2 id="type_icon_3">الخدمة:</h2>
+                </div>
+                <h1> جاري تنفيذ طلبكم <br/> سوف يتم تنفيذه تلقائياً بعد قليل </h1><br/>
+                <img class="printer" src="images/gen/printer.svg"/><br/><br/>
+                <h2> يرجي الإحتفاظ بهذا الإيصال <br/><span class="alert_text">16233</span> لأى إستفسار ، اتصل </h2>
+                <div class="nav_home">
+                    <button type="button" class="home nav_text" onclick="kiosk.Call(CMD_PREV, PAGE_TOUCH)"><img class="nav_img" src="images/nav/btn_home.png">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;الصفحة الرئيسية</button>
+                </div>
+            </div>
+        </div>
+        <div id="cheque">
+            <img id="cheque_logo" src="images/logo/basata_logo2.png" /> <br />
+            <span id="chequeText">111111</span> <br />
+        </div>
+    </body>
+</html>

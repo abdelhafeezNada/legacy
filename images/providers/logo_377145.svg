@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <g id="Group_15" data-name="Group 15" transform="translate(-267 -364)">
+    <circle id="Ellipse_1" data-name="Ellipse 1" cx="60" cy="60" r="60" transform="translate(267 364)" fill="#2873b0"/>
+    <g id="Ellipse_2" data-name="Ellipse 2" transform="translate(281.237 378.237)" fill="#2873b0" stroke="#fefefe" stroke-width="4">
+      <circle cx="45.763" cy="45.763" r="45.763" stroke="none"/>
+      <circle cx="45.763" cy="45.763" r="47.763" fill="none"/>
+    </g>
+    <text id="WWW" transform="translate(287.339 433.712)" fill="#fff" font-size="25" font-family="SegoeUI-Bold, Segoe UI" font-weight="700"><tspan x="0" y="0">WWW</tspan></text>
+  </g>
+</svg>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+    <title>Main menue</title>
+    <link rel="stylesheet" href="css/style_main.css" type="text/css">
+    <script type="text/javascript" src="js/jquery.min.js"></script>
+    <script type="text/javascript" src="js/variables.js"></script>
+    <!-- <script type="text/javascript" src="js/servicesproperties.js"></script> -->
+    <script type="text/javascript" src="js/main.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            //showSlides();
+        });
+        function btn_lang(cmd_lang) {
+            if (cmd_lang == "en_lang") {
+                /* document.getElementById("sheetswipe").setAttribute('href','css/style.css'); */
+                document.getElementById("content_1").style.display = "none";
+                document.getElementById("content_2").style.display = "block";
+            } else if (cmd_lang == "ar_lang") {
+                /* document.getElementById("sheetswipe").setAttribute('href','css/style_ar.css'); */
+                document.getElementById("content_1").style.display = "block";
+                document.getElementById("content_2").style.display = "none";
+            }
+        }
+        function close_button() {
+            $("#services_slides").hide();
+            $("#nav_close").hide();
+            $("#dots").hide();
+        }
+        function showSlides() {
+            var i;
+            var slides = document.getElementsByClassName("mySlides");
+            var dots = document.getElementsByClassName("dot");
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            slideIndex = slideIndex + 1;
+            for (i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active", "");
+            }
+            if (slideIndex > slides.length) {
+                close_button();
+            } else {
+                slides[slideIndex - 1].style.display = "block";
+                dots[slideIndex - 1].className += " active";
+            }
+            setTimeout(showSlides, 8000); // Change image every 5 seconds
+        }
+        function updateTime() {
+            var now = new Date();
+            var time = ("0" + now.getHours()).slice(-2) + ":" + ("0" + now.getMinutes()).slice(-2);
+            var monthList = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            var date = now.getDate() + " " + monthList[now.getMonth()] + " " + now.getFullYear();
+            document.getElementById('time').innerHTML = time;
+            document.getElementById('date').innerHTML = date;// Update the HTML element with the formatted date and time
+        }
+        setInterval(updateTime, 1000); // Update time every second
+    </script>
+</head>
+
+<body>
+    <div id="container_6">
+        <div class="clock"><span id="time"></span><span class="basata_word">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span
+                id="date"></span></div>
+        <div class="bar">
+            <div class="bar_text">Call <span class="hotline">16233</span> for support</div>
+        </div>
+        <div id="nav_logo"><img src="images/logo/basata_logo1.png" /></div>
+        <div id="content_1" style="display:block">
+            <button id="nav_lang" class="red" onClick="btn_lang('en_lang')">En</button>
+            <h1 class="welcome_text_ar">مرحباً في </br><span class="basata_word">بساطة </span>&nbsp; ماكينة الدفع الذاتي
+            </h1>
+            <h2 class="que_ar">كيف يمكننا مساعدتك؟</h2>
+            <div class="grid_container">
+                <button class="grid_item_1 black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ARABIC);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, MOBILE)"><img
+                        class="icon" src="images/logo_providers/logo_377153.png">&nbsp;<img class="icon"
+                        src="images/logo_providers/logo_377155.png">&nbsp;<img class="icon"
+                        src="images/logo_providers/logo_377154.png">&nbsp;<img class="icon"
+                        src="images/logo_providers/logo_377172.png"><br />خدمات محمول – ارضي - انترنت</button>
+                <button class="grid_item black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ARABIC);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, MICROFINANCE);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_TAMWEELY_MICROFINANCE)"><img
+                        src="images/light_mood/logo_378345.png"><br /> تملويلي </button>
+                <button class="grid_item black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ARABIC);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, ONLINE_GAMES)"><img
+                        src="images/light_mood/onlinegames.png"><br />العاب اون لاين</button>
+                <button class="grid_item black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ARABIC);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, ONLINE_SERVICES)"><img
+                        src="images/light_mood/onlineservices.png"><br />خدمات اون لاين</button>
+                <button class="grid_item_1 black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ARABIC);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, UTILITIES)"><img
+                        src="images/light_mood/electricity.png">&nbsp;&nbsp;&nbsp;<img
+                        src="images/light_mood/gas.png">&nbsp;&nbsp;&nbsp;<img
+                        src="images/light_mood/water.png"><br />خدمات المرافق</button>
+                <button class="grid_item black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ARABIC);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, UNIVERSITIES)"><img
+                        src="images/light_mood/education.png"><br />تعليم</button>
+                <button class="grid_item black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ARABIC);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, MONTHLY_INSTALLMENT)"><img
+                        src="images/light_mood/installment.png"><br />اقساط شهرية</button>
+                <button class="grid_item black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ARABIC);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, TRANSPORTATIONS)"><img
+                        src="images/light_mood/transportation.png"><br />وسائل النقل</button>
+                <button class="grid_item_1 black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ENGLISH);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, RECOVERY_PAGE)"><img
+                        src="images/gen/recovery.png"><br />استعادة الكروت</button>
+                <button class="grid_item black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ARABIC);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, TV)"><img
+                        src="images/light_mood/tv.png"><br />تليفزيون وخدمات ترفيهية</button>
+                <button class="grid_item black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ARABIC);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, DONATION )"><img
+                        src="images/light_mood/donation.png"><br />تبرعات</button>
+                <!-- <button class="grid_item black" type="button" onclick="kiosk.Call(CMD_TOUCH, ARABIC);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, AIRLINES)"><img src="images/light_mood/tourism.png"><br/>تذاكر الطيران وسياحة</button> -->
+                <button class="grid_item black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ARABIC);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, BEE_SERVICES);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_BEE_CARD);kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_BEE_CARD_SER_BEE_CARD)"><img
+                        src="images/light_mood/basatacard.png"><br />كارت بساطة</button>
+                <button class="grid_item_blank " type="button"></button>
+                <button class="grid_item black" type="button" onclick="kiosk.Call(CMD_TOUCH, ARABIC)"><img
+                        src="images/light_mood/more.png"><br />خدمات اخري</button>
+            </div>
+        </div>
+        <div id="content_2" style="display: none">
+            <button id="nav_lang" class="red" onClick="btn_lang('ar_lang')">عربي</button>
+            <h1 class="welcome_text">Welcome to </br><span class="basata_word">Basata</span>&nbsp; Self-Service Terminal
+            </h1>
+            <h2 class="que">How can we help you?!</h2>
+            <div class="grid_container">
+                <button class="grid_item_1 black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ENGLISH);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, MOBILE)"><img
+                        class="icon" src="images/logo_providers/logo_377153.png">&nbsp;<img class="icon"
+                        src="images/logo_providers/logo_377155.png">&nbsp;<img class="icon"
+                        src="images/logo_providers/logo_377154.png">&nbsp;<img class="icon"
+                        src="images/logo_providers/logo_377172.png"><br />Telecom, Landline & Internet Services</button>
+                <button class="grid_item black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ENGLISH);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, MICROFINANCE);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_TAMWEELY_MICROFINANCE)"><img
+                        src="images/light_mood/logo_378345.png"><br />Tamweely</button>
+                <button class="grid_item black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ENGLISH);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, ONLINE_GAMES)"><img
+                        src="images/light_mood/onlinegames.png"><br />Online Games</button>
+                <button class="grid_item black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ENGLISH);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, ONLINE_SERVICES)"><img
+                        src="images/light_mood/onlineservices.png"><br />Online Services</button>
+                <button class="grid_item_1 black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ENGLISH);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, UTILITIES)"><img
+                        src="images/light_mood/electricity.png">&nbsp;&nbsp;&nbsp;<img
+                        src="images/light_mood/gas.png">&nbsp;&nbsp;&nbsp;<img
+                        src="images/light_mood/water.png"><br />Utilities Services</button>
+                <button class="grid_item black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ENGLISH);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, UNIVERSITIES)"><img
+                        src="images/light_mood/education.png"><br />Education</button>
+                <button class="grid_item black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ENGLISH);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, MONTHLY_INSTALLMENT)"><img
+                        src="images/light_mood/installment.png"><br />Installment</button>
+                <button class="grid_item black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ENGLISH);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, TRANSPORTATIONS)"><img
+                        src="images/light_mood/transportation.png"><br />Transportation</button>
+                <button class="grid_item_1 black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ENGLISH);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, RECOVERY_PAGE)"><img
+                        src="images/gen/recovery.png"><br />Recovery E-voucher</button>
+                <button class="grid_item black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ENGLISH);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, TV)"><img
+                        src="images/light_mood/tv.png"><br />TV & Entertainment</button>
+                <button class="grid_item black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ENGLISH);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, DONATION )"><img
+                        src="images/light_mood/donation.png"><br />Donation</button>
+                <!-- <button class="grid_item black" type="button" onclick="kiosk.Call(CMD_TOUCH, ENGLISH);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, AIRLINES)"><img src="images/light_mood/tourism.png"><br/>Aviation & Tourism</button> -->
+                <button class="grid_item black" type="button"
+                    onclick="kiosk.Call(CMD_TOUCH, ENGLISH);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, BEE_SERVICES);kiosk.Call(CMD_NEXT, PAGE_CHOOSE_SERVICE, PROV_BEE_CARD);kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_BEE_CARD_SER_BEE_CARD)"><img
+                        src="images/light_mood/basatacard.png"><br />Basata Card</button>
+                <button class="grid_item_blank " type="button"></button>
+                <button class="grid_item black" type="button" onclick="kiosk.Call(CMD_TOUCH, ENGLISH)"><img
+                        src="images/light_mood/more.png"><br />Other Services</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

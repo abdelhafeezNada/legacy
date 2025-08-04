@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-type" content="text/html; charset=UTF-8"/>
+        <title>Choose service ar</title>
+        <link href="css/style_ar.css" rel="stylesheet" type="text/css"/>
+        <script type="text/javascript" src="js/jquery.min.js"></script>
+        <script type="text/javascript" src="js/variables.js"></script>
+        <script type="text/javascript" src="js/servicesproperties.js"></script>
+        <script type="text/javascript" src="js/main.js"></script>
+        <script type="text/javascript">
+            $(document).ready(function(){
+                kiosk.Init(PAGE_CHOOSE_SERVICE);
+                //init();
+            })
+            function init(){
+		        popup = document.getElementById("alert_bg");
+                set_provider_icon();
+		        show_printer_status();
+                /* background(); */
+            }
+	        function show_printer_status(){
+	        	if( printer_status == 0 
+	        	|| printer_status == 4 
+	        	){
+	        		popup.style.display="none";
+	        	}else{
+	        		popup.style.display="block";
+                
+	        	}
+	        }
+	        function hide_printer_status(){
+	        	popup.style.display="none"; 
+	        }
+            function set_provider_icon(){
+                var icon = document.getElementById("type_icon");
+                if( provider_id == PROV_ORANGE_RECHARGE || provider_id == PROV_ORANGE_BILLS ){
+                    icon.src="images/gen/logo_orange.png";
+                    document.getElementById("provider_orange").style.display="block";
+                }else if( provider_id == PROV_ETISALAT_RECHARGE || provider_id == PROV_ETISALAT_BILLS || provider_id == PROV_ETISALAT_HEKAYA_PACKAGES_RENEWAL){ 
+                    icon.src="images/gen/logo_etisalat.png";
+                    document.getElementById("provider_etisalat").style.display="block";
+                }else if( provider_id == PROV_VODAFONE_RECHARGE || provider_id == PROV_VODAFONE_BILLS || provider_id == PROV_VODAFONE_FLEX_TOPUP){
+                    icon.src="images/gen/logo_vodafone.png";
+                    document.getElementById("provider_vodafone").style.display="block";
+                }else if( provider_id == PROV_WE_RECHARGE || provider_id == PROV_WE_BILLS){ 
+                    icon.src="images/gen/logo_we.png";
+                    document.getElementById("provider_we_mobile").style.display="block";
+                }else{  
+                icon.src="images/logo_providers/logo_"+provider_id+".png";
+                var selected_provider = window["PROV_ARR_"+provider_id];
+                service_pattern (selected_provider, 'ar');
+	        	document.getElementById("provider_empty").style.display="block";
+                }
+            }
+            function sub_back_btn(b, n){
+	            document.getElementById(b).style.display="none";
+	            document.getElementById(n).style.display="block";
+	            $('#nav_back').empty().append("<onclick='kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, category_id)'/>");
+	        }
+            function sub_service (none, block){
+	            document.getElementById(none).style.display="none";
+	            document.getElementById(block).style.display="block";
+	            $('#nav_back').empty().append("<onclick='sub_back_btn(&quot;"+block+ "&quot; ,&quot;"+none+"&quot; )'/>");
+	        }
+        </script>
+    </head>
+    <body>
+        <div id="container">
+            <div id="nav_status"><img id="type_icon" src="images/gen/logo_vodafone.png"/></div>
+            <div id="alert_bg"  style="display:none">
+                <div id="popup_1">
+                    <img class="alert_img" src="images/gen/alert.png"><br/><br/><br/>
+                    <div class="alert_msg_1">
+                        لا يمكن طباعة إيصال فى الوقت الحالي، نأسف للإزعاج
+                    </div>
+                    <!-- <img id="printer_alert" src="images/printer_alert.png"/> -->
+                    <div class="nav_center">
+                        <button type="button" class="ok nav_text_white" onclick="kiosk.Call(CMD_PREV, PAGE_TOUCH)">Ok</button>
+                    </div>
+                </div>
+            </div>
+            <div id="content_1" class="center">
+                <div id="nav_logo"><img src="images/logo/basata_logo2.png"/></div>
+                <h1 class="welcome_text"><span class="basata_word">بساطة</span>&nbsp; ماكينة الدفع الذاتي</h1>
+                <h2 id="title">اختر الخدمة</h2>
+                <div class="nav_home">
+                    <button type="button" class="home nav_text" onclick="kiosk.Call(CMD_PREV, PAGE_TOUCH)"><img class="nav_img" src="images/nav/btn_home.png">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;الصفحة الرئيسية</button>
+                </div>
+                <div class="nav_back">
+                    <button type="button" class="back nav_text" onclick="kiosk.Call(CMD_NEXT, PAGE_CHOOSE_PROVIDER, category_id)"><img class="nav_img" src="images/nav/btn_back.png">رجوع</button>
+                </div>
+                <div id="provider_empty" style="display:none"></div>
+                <div class="main_container" id="provider_orange" style="display:none">
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_RECHARGE)"><div class="center_icon">شحن&nbsp;رصيد <br>موبايل</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_BILLS_SER_BILL_PAYMENT)"><div class="center_icon">دفع&nbsp;فواتير<br>موبايل</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_BILLS_SER_CORPORATE_BILL_PAYMENT)"><div class="center_icon">دفع&nbsp;فواتير<br>شركات</div></button>
+                    <button type="button" class="main_item black font" onclick="sub_service('provider_orange', 'providre_orange_kart_el_kebir_units')"><div class="center_icon">كارت&nbsp;الكبير<br>وحدات</div></button>
+                    <button type="button" class="main_item black font" onclick="sub_service('provider_orange', 'providre_orange_kart_el_kebir_internet')"><div class="center_icon">كارت&nbsp;الكبير<br>انترنت</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_MONTHLY_FREE_MAX_RENEWAL)"><div class="center_icon">تجديد&nbsp;الباقات<br>الشهريه</div></button>
+                    <button type="button" class="main_item black font" onclick="sub_service('provider_orange', 'providre_orange_cards')"><div class="center_icon">كروت<br>اورانج</div></button>
+                </div>
+                <div class="main_container" id="providre_orange_kart_el_kebir_units" style="display:none">
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_UNITS_3_LE)"><div class="center_icon">وحدات<br>3&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_UNITS_6_LE)"><div class="center_icon">وحدات<br>6&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_UNITS_105_LE)"><div class="center_icon">وحدات<br>10.5&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_UNITS_115_LE)"><div class="center_icon">وحدات<br>11.5&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_UNITS_155_LE)"><div class="center_icon">وحدات<br>15.5&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_UNITS_175_LE)"><div class="center_icon">وحدات<br>17.5&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_UNITS_215_LE)"><div class="center_icon">وحدات<br>21.5&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_UNITS_29_LE)"><div class="center_icon">وحدات<br>29&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_UNITS_35_LE)"><div class="center_icon">وحدات<br>35&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_UNITS_42_LE)"><div class="center_icon">وحدات<br>42&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_UNITS_50_LE)"><div class="center_icon">وحدات<br>50&nbsp;ج&nbsp;م</div></button>
+                </div>
+                <div class="main_container" id="providre_orange_kart_el_kebir_internet" style="display:none">
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_INTERNET_3_LE)"><div class="center_icon">انترنت<br>3&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_INTERNET_6_LE)"><div class="center_icon">انترنت<br>6&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_INTERNET_105_LE)"><div class="center_icon">انترنت<br>10.5&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_INTERNET_115_LE)"><div class="center_icon">انترنت<br>11.5&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_INTERNET_155_LE)"><div class="center_icon">انترنت<br>15.5&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_INTERNET_175_LE)"><div class="center_icon">انترنت<br>17.5&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_INTERNET_215_LE)"><div class="center_icon">انترنت<br>21.5&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_INTERNET_29_LE)"><div class="center_icon">انترنت<br>29&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_INTERNET_35_LE)"><div class="center_icon">انترنت<br>35&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_INTERNET_42_LE)"><div class="center_icon">انترنت<br>42&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_RECHARGE_SER_KART_EL_KEBIR_INTERNET_50_LE)"><div class="center_icon">انترنت<br>50&nbsp;ج&nbsp;م</div></button>
+                </div>
+                <div class="main_container" id="providre_orange_cards" style="display:none">
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_CARDS_SER_KART_EL_KEBIR_LE_3)"><div class="center_icon">كارت&nbsp;الكبير<br>3&nbsp;LE</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_CARDS_SER_KART_EL_KEBIR_LE_6)"><div class="center_icon">كارت&nbsp;الكبير<br>6&nbsp;LE</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_CARDS_SER_KART_EL_KEBIR_LE_105)"><div class="center_icon">كارت&nbsp;الكبير<br>10.5&nbsp;LE</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_CARDS_SER_KART_EL_KEBIR_LE_115)"><div class="center_icon">كارت&nbsp;الكبير<br>11.5&nbsp;LE</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_CARDS_SER_KART_EL_KEBIR_LE_155)"><div class="center_icon">كارت&nbsp;الكبير<br>15.5&nbsp;LE</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_CARDS_SER_KART_EL_KEBIR_LE_175)"><div class="center_icon">كارت&nbsp;الكبير<br>17.5&nbsp;LE</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_CARDS_SER_KART_EL_KEBIR_LE_215)"><div class="center_icon">كارت&nbsp;الكبير<br>21.5&nbsp;LE</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_CARDS_SER_KART_EL_KEBIR_LE_29)"><div class="center_icon">كارت&nbsp;الكبير<br>29&nbsp;LE</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_CARDS_SER_LE_35)"><div class="center_icon">كارت<br>35&nbsp;LE</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_CARDS_SER_LE_42)"><div class="center_icon">كارت<br>42&nbsp;LE</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_CARDS_SER_LE_50)"><div class="center_icon">كارت<br>50&nbsp;LE</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ORANGE_CARDS_SER_LE_100)"><div class="center_icon">كارت<br>100&nbsp;LE</div></button>
+                </div>
+                <div class="main_container" id="provider_etisalat" style="display:none">
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_RECHARGE_SER_RECHARGE)"><div class="center_icon">شحن&nbsp;رصيد <br>موبايل</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_BILLS_SER_BILL_PAYMENT)"><div class="center_icon">دفع&nbsp;فواتير<br>موبايل</div></button>
+                    <!-- <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_RECHARGE_SER_MIXAT)"><div class="center_icon">اتصالات&nbsp;شحن<br>MIXAT</div></button> -->
+                    <!-- <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_RECHARGE_SER_MINUTES)"><div class="center_icon">اتصالات&nbsp;شحن<br>Minutes</div></button> -->
+                    <!-- <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_RECHARGE_SER_MEGA_X)"><div class="center_icon">اتصالات&nbsp;شحن<br>MEGA-X</div></button> -->
+                    <!-- <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_RECHARGE_SER_SOCIAL)"><div class="center_icon">اتصالات&nbsp;شحن<br>Social</div></button> -->
+                    <!-- <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_RECHARGE_SER_VIDEO)"><div class="center_icon">اتصالات&nbsp;شحن<br>Video</div></button> -->
+                    <button type="button" class="main_item black font" onclick="sub_service('provider_etisalat', 'provider_etisalat_hekaya_packages_renewal')"><div class="center_icon">تجديد&nbsp;باقات<br>حكاية</div></button>
+                    <button type="button" class="main_item black font" onclick="sub_service('provider_etisalat', 'provider_etisalat_hekaya_bundles')"><div class="center_icon">حكاية<br>Bundles</div></button>
+                    <button type="button" class="main_item black font" onclick="sub_service('provider_etisalat', 'provider_etisalat_hekaya_change_bundles')"><div class="center_icon">حكاية&nbsp;Change<br>Bundles</div></button>
+                    <button type="button" class="main_item black font" onclick="sub_service('provider_etisalat', 'provider_etisalat_hekaya_cards_packages_renewal')"><div class="center_icon">تجديد&nbsp;باقات<br>كروت&nbsp;حكاية</div></button>
+                    <button type="button" class="main_item black font" onclick="sub_service('provider_etisalat', 'provider_etisalat_akwa_kart')"><div class="center_icon">اتصالات&nbsp;كروت<br>Akwa&nbsp;Kart</div></button>
+                </div>
+                <div class="main_container" id="provider_etisalat_hekaya_packages_renewal" style="display:none">
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_HEKAYA_PACKAGES_RENEWAL_SER_HEKAYA_25)"><div class="center_icon">حكاية<br>25&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_HEKAYA_PACKAGES_RENEWAL_SER_HEKAYA_35)"><div class="center_icon">حكاية<br>35&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_HEKAYA_PACKAGES_RENEWAL_SER_HEKAYA_50)"><div class="center_icon">حكاية<br>50&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_HEKAYA_PACKAGES_RENEWAL_SER_HEKAYA_65)"><div class="center_icon">حكاية<br>65&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_HEKAYA_PACKAGES_RENEWAL_SER_HEKAYA_100)"><div class="center_icon">حكاية<br>100&nbsp;ج&nbsp;م</div></button>
+                </div>
+                <div class="main_container" id="provider_etisalat_hekaya_cards_packages_renewal" style="display:none">
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_HEKAYA_CARDS_PACKAGES_RENEWAL_SER_HEKAYA_20_CARD)"><div class="center_icon">20&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_HEKAYA_CARDS_PACKAGES_RENEWAL_SER_HEKAYA_30_CARD)"><div class="center_icon">30&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_HEKAYA_CARDS_PACKAGES_RENEWAL_SER_HEKAYA_45_CARD)"><div class="center_icon">45&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_HEKAYA_CARDS_PACKAGES_RENEWAL_SER_HEKAYA_60_CARD)"><div class="center_icon">60&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_HEKAYA_CARDS_PACKAGES_RENEWAL_SER_HEKAYA_80_CARD)"><div class="center_icon">80&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_HEKAYA_CARDS_PACKAGES_RENEWAL_SER_HEKAYA_120_CARD)"><div class="center_icon">120&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_HEKAYA_CARDS_PACKAGES_RENEWAL_SER_HEKAYA_180_CARD)"><div class="center_icon">180&nbsp;ج&nbsp;م</div></button>
+                </div>
+                <div class="main_container" id="provider_etisalat_hekaya_bundles" style="display:none">
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_NEW_ETISALAT_HEKAYA_BUNDLES_SER_HEKAYA_20)"><div class="center_icon">20&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_NEW_ETISALAT_HEKAYA_BUNDLES_SER_HEKAYA_30)"><div class="center_icon">30&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_NEW_ETISALAT_HEKAYA_BUNDLES_SER_HEKAYA_45)"><div class="center_icon">45&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_NEW_ETISALAT_HEKAYA_BUNDLES_SER_HEKAYA_60)"><div class="center_icon">60&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_NEW_ETISALAT_HEKAYA_BUNDLES_SER_HEKAYA_80)"><div class="center_icon">80&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_NEW_ETISALAT_HEKAYA_BUNDLES_SER_HEKAYA_120)"><div class="center_icon">120&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_NEW_ETISALAT_HEKAYA_BUNDLES_SER_HEKAYA_180)"><div class="center_icon">180&nbsp;ج&nbsp;م</div></button>
+                </div>
+                <div class="main_container" id="provider_etisalat_hekaya_change_bundles" style="display:none">
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_HEKAYA_CHANGE_BUNDLES_SER_HEKAYA_20)"><div class="center_icon">20&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_HEKAYA_CHANGE_BUNDLES_SER_HEKAYA_30)"><div class="center_icon">30&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_HEKAYA_CHANGE_BUNDLES_SER_HEKAYA_45)"><div class="center_icon">45&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_HEKAYA_CHANGE_BUNDLES_SER_HEKAYA_60)"><div class="center_icon">60&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_HEKAYA_CHANGE_BUNDLES_SER_HEKAYA_80)"><div class="center_icon">80&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_HEKAYA_CHANGE_BUNDLES_SER_HEKAYA_120)"><div class="center_icon">120&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_HEKAYA_CHANGE_BUNDLES_SER_HEKAYA_180)"><div class="center_icon">180&nbsp;ج&nbsp;م</div></button>
+                </div>
+                <div class="main_container" id="provider_etisalat_akwa_kart" style="display:none">
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_CARDS_SER_AKWA_KART_30)"><div class="center_icon">اقوي&nbsp;كارت<br>30&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_CARDS_SER_AKWA_KART_50)"><div class="center_icon">اقوي&nbsp;كارت<br>50&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_ETISALAT_CARDS_SER_COUPON_100)"><div class="center_icon">كوبون<br>100&nbsp;ج&nbsp;</div></button>
+                </div>
+                <div class="main_container" id="provider_vodafone" style="display:none">
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_RECHARGE_SER_RECHARGE)"><div class="center_icon">شحن&nbsp;رصيد <br>موبايل</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_BILLS_SER_PAYMENT)"><div class="center_icon">دفع&nbsp;فواتير<br>موبايل</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_FLEX_TOPUP_SER_VODAFONE_FLEX_RENEWAL)"><div class="center_icon">فودافون<br>تجديد&nbsp;فليكس</div></button>
+                    <button type="button" class="main_item black font" onclick="sub_service('provider_vodafone', 'provider_vodafone_flex_topup')"><div class="center_icon">فودافون<br>فليكس&nbsp;Top-up</div></button>
+                    <button type="button" class="main_item black font" onclick="sub_service('provider_vodafone', 'provider_vodafone_recharge_fakka')"><div class="center_icon">فودافون<br>شحن&nbsp;فكة</div></button>
+                    <button type="button" class="main_item black font" onclick="sub_service('provider_vodafone', 'provider_vodafone_cards_voucher')"><div class="center_icon">فودافون&nbsp;كروت<br>Vouchers</div></button>
+                    <button type="button" class="main_item black font" onclick="sub_service('provider_vodafone', 'provider_vodafone_flex_cards')"><div class="center_icon">فودافون&nbsp;كروت<br>فليكس&nbsp;Vouchers</div></button>
+                </div>
+                <div class="main_container" id="provider_vodafone_flex_topup" style="display:none">
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_FLEX_TOPUP_SER_FLEX_45)"><div class="center_icon">فليكس &nbsp;Top-up<br>45&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_FLEX_TOPUP_SER_FLEX_70)"><div class="center_icon">فليكس&nbsp;Top-up<br>70&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_FLEX_TOPUP_SER_FLEX_100)"><div class="center_icon">فليكس&nbsp;Top-up<br>100&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_FLEX_TOPUP_SER_FLEX_200)"><div class="center_icon">فليكس&nbsp;Top-up<br>200&nbsp;ج&nbsp;م</div></button>
+                </div>
+                <div class="main_container" id="provider_vodafone_recharge_fakka" style="display:none">
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_RECHARGE_SER_FAKKA_3)"><div class="center_icon"> شحن&nbsp;فكة <br>3&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_RECHARGE_SER_FAKKA_6)"><div class="center_icon">شحن&nbsp;فكة <br>6&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_RECHARGE_SER_FAKKA_105)"><div class="center_icon">شحن&nbsp;فكة <br>10.5&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_RECHARGE_SER_FAKKA_115)"><div class="center_icon">شحن&nbsp;فكة <br>11.5&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_RECHARGE_SER_FAKKA_155)"><div class="center_icon">شحن&nbsp;فكة <br>15.5&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_RECHARGE_SER_FAKKA_175)"><div class="center_icon">شحن&nbsp;فكة <br>17.5&nbsp;ج&nbsp;م</div></button>
+                </div>
+                <div class="main_container" id="provider_vodafone_cards_voucher" style="display:none">
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_CARDS_SER_VOUCHER_FAKKA_3)"><div class="center_icon">Voucher&nbsp;فكة<br>3&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_CARDS_SER_VOUCHER_FAKKA_6)"><div class="center_icon">Voucher&nbsp;فكة<br>6&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_CARDS_SER_VOUCHER_FAKKA_105)"><div class="center_icon">Voucher&nbsp;فكة<br>10.5&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_CARDS_SER_VOUCHER_FAKKA_115)"><div class="center_icon">Voucher&nbsp;فكة<br>11.5&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_CARDS_SER_VOUCHER_FAKKA_155)"><div class="center_icon">Voucher&nbsp;فكة<br>15.5&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_CARDS_SER_VOUCHER_FAKKA_175)"><div class="center_icon">Voucher&nbsp;فكة<br>17.5&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_CARDS_SER_VOUCHER_25LE)"><div class="center_icon">Voucher<br>25&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_CARDS_SER_VOUCHER_50LE)"><div class="center_icon">Voucher<br>50&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_CARDS_SER_VOUCHER_100LE)"><div class="center_icon">Voucher<br>100&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_CARDS_SER_VOUCHER_200LE)"><div class="center_icon">Voucher<br>200&nbsp;ج&nbsp;م</div></button>
+                </div>
+                <div class="main_container" id="provider_vodafone_flex_cards" style="display:none">
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_FLEX_CARD_SER_FLEX_VOUCHER_45)"><div class="center_icon">فليكس&nbsp;Voucher<br>45&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_FLEX_CARD_SER_FLEX_VOUCHER_70)"><div class="center_icon">فليكس&nbsp;Voucher<br>70&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_FLEX_CARD_SER_FLEX_VOUCHER_100)"><div class="center_icon">فليكس&nbsp;Voucher<br>100&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_VODAFONE_FLEX_CARD_SER_FLEX_VOUCHER_200)"><div class="center_icon">فليكس&nbsp;Voucher<br>200&nbsp;ج&nbsp;م</div></button>
+                </div>
+                <div class="main_container" id="provider_we_mobile" style="display:none">
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_WE_RECHARGE_SER_RECHARGE)"><div class="center_icon">شحن&nbsp;رصيد <br>موبايل</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_WE_BILLS_SER_BILL_PAYMENT)"><div class="center_icon">دفع&nbsp;فواتير<br>موبايل</div></button>
+                    <button type="button" class="main_item black font" onclick="sub_service('provider_we_mobile', 'provider_we_cards')"><div class="center_icon">We<br>Cards</div></button>
+                </div>
+                <div class="main_container" id="provider_we_cards" style="display:none">
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_WE_CARDS_SER_CARD_6)"><div class="center_icon">كارت<br>6&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_WE_CARDS_SER_CARD_8)"><div class="center_icon">كارت<br>8&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_WE_CARDS_SER_CARD_105)"><div class="center_icon">كارت<br>10.5&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_WE_CARDS_SER_CARD_115)"><div class="center_icon">كارت<br>11.5&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_WE_CARDS_SER_CARD_175)"><div class="center_icon">كارت<br>17.5&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_WE_CARDS_SER_CARD_29)"><div class="center_icon">كارت<br>29&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_WE_CARDS_SER_CARD_50)"><div class="center_icon">كارت<br>50&nbsp;ج&nbsp;م</div></button>
+                    <button type="button" class="main_item black font" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_PHONE, PROV_WE_CARDS_SER_CARD_100)"><div class="center_icon">كارت<br>100&nbsp;ج&nbsp;م</div></button>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

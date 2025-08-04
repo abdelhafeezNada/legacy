@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-type" content="text/html; charset=UTF-8" />
+<title>CONFIRMATION SERVICE</title>
+<link href="css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/variables.js"></script>
+<script type="text/javascript" src="js/servicesproperties.js"></script>
+<script type="text/javascript" src="js/main.js"></script>
+<script type="text/javascript">
+$(document).ready(function() {
+    kiosk.Init(PAGE_CONFIRM_SUBSERVICE);
+});
+function init(){
+    set_service_icon('confirm_subservice','en');
+}
+</script>    
+</head>
+<body>
+<div id="container">
+    <div id="nav_info"><img id="type_icon" /></div>
+    <div id="nav_logo"><img src="images/logo_bee.png"/></div>
+    <div class="title"><center>Are you a football fan?</center></div>
+    <div id="content_8">
+        <div class="logo_fan"><img src="images/logo_fanclub.png" /></div>
+        <div id="content_8_2">
+                Orange 11 11 for football services <br />
+                offers you free 10 days of live <br />
+                football news!
+        </div>
+        <div id="content_8_3">
+            <center>
+                <img src="images/btn_skip.png" onclick="kiosk.Call(CMD_NEXT, PAGE_CONFIRM_PAYMENT, -1)" style="padding-right:15px"/>
+                <img src="images/btn_receive.png" onclick="kiosk.Call(CMD_NEXT, PAGE_INFO_SUBSERVICE, 1)" style="padding-left:15px"/>
+            </center>
+        </div>
+    </div>
+    <div id="nav_footer"></div>
+</div>
+</body>
+</html>

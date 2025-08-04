@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="370.301" height="560.099" viewBox="0 0 370.301 560.099">
+  <defs>
+    <linearGradient id="linear-gradient" x1="0.5" y1="1.13" x2="0.5" y2="-0.054" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1"/>
+    </linearGradient>
+  </defs>
+  <g id="insert_cash" transform="translate(0.003 -820)">
+    <g id="BA_lower" transform="translate(-0.001 871.493)">
+      <g id="Group_10562" data-name="Group 10562" transform="translate(-0.001 22.414)">
+        <rect id="Rectangle_1819" data-name="Rectangle 1819" width="370.3" height="25.168" transform="translate(0 10.51)" fill="#76858d"/>
+        <rect id="Rectangle_1820" data-name="Rectangle 1820" width="370.3" height="10.507" transform="translate(0 25.172)" fill="#505f67"/>
+        <rect id="Rectangle_1821" data-name="Rectangle 1821" width="370.3" height="10.511" transform="translate(0)" fill="#2e383b"/>
+        <rect id="Rectangle_1822" data-name="Rectangle 1822" width="370.3" height="15.931" transform="translate(0 35.678)" opacity="0.2" fill="url(#linear-gradient)" style="mix-blend-mode: multiply;isolation: isolate"/>
+      </g>
+    </g>
+    <g id="Banknote" transform="translate(79.731 1000)">
+		<animateTransform attributeName="transform" attributeType="XML" type="translate" values="79.731,1600;79.731,850;79.731,825;79.731,806;79.731,803;79.731,801;79.731,700;79.731,400;79.731,100" dur="3.5s" repeatCount="indefinite">
+  
+		</animateTransform>
+        <g id="Group_10565" data-name="Group 10565" transform="translate(-179.125 -962.631)">
+          <path id="Rectangle_2118" data-name="Rectangle 2118" d="M0,0H210.593a0,0,0,0,1,0,0V378.846a1,1,0,0,1-1,1H1a1,1,0,0,1-1-1V0A0,0,0,0,1,0,0Z" transform="translate(179.127 973.083)" fill="#e00b14"/>
+          <text id="_50" data-name="50" transform="translate(345.981 1292.348) rotate(90)" fill="#fff" font-size="41" font-family="Quicksand-Bold, Quicksand" font-weight="700"><tspan x="0" y="0">50</tspan></text>
+          <path id="Path_11497" data-name="Path 11497" d="M.949,94.719l210.03-.978v223L.949,318.655Z" transform="translate(178.378 878.365)" fill="#fff"/>
+          <text id="_50-2" data-name="50" transform="translate(204.095 977.294) rotate(90)" fill="#e60000" font-size="87" font-family="Quicksand-Bold, Quicksand" font-weight="700"><tspan x="0" y="0">50</tspan></text>
+        </g>
+     </g>
+    <g id="BA_upper" transform="translate(0 820)">
+      <g id="Group_10563" data-name="Group 10563" transform="translate(-0.001)">
+        <rect id="Rectangle_1824" data-name="Rectangle 1824" width="370.299" height="38.577" transform="translate(0)" fill="#83929a"/>
+        <rect id="Rectangle_1825" data-name="Rectangle 1825" width="370.299" height="27.393" transform="translate(0 38.578)" fill="#76858d"/>
+        <rect id="Rectangle_1826" data-name="Rectangle 1826" width="370.299" height="8.054" transform="translate(0 65.97)" fill="#2e383b"/>
+      </g>
+    </g>
+  </g>
+</svg>

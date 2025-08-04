@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-type" content="text/html; charset=UTF-8"/>
+        <title>Change roll paper</title>
+        <link href="css/style.css" rel="stylesheet" type="text/css"/>
+        <link rel="stylesheet" type="text/css" href="css/keyboard.css"/>
+        <script type="text/javascript" src="js/keyboard.js"></script>
+        <script type="text/javascript" src="js/jquery.min.js"></script>
+        <script language="javascript">
+            $(document).ready(function() {
+                kiosk.Init(PAGE_CHANGE_ROLL_PAPER);
+                show_message();
+            });
+            var printer_type        = -1;
+            var paper_length        = -1;
+            var printer_com_port    = -1;
+            var paper_printed       = -1;
+            var paper_charged       = -1;
+        
+            function init(){
+                /*alert( 
+                    "printer_type = " + printer_type + "\n" + 
+                    "paper_length = " + paper_length + "\n" + 
+                    "printer_com_port = " + printer_com_port + "\n" + 
+                    "paper_printed = " + paper_printed + "\n" + 
+                    "paper_charged = " + paper_charged + "\n"
+                  );*/
+                $('#printer_type').val(printer_type);
+                $('#paper_length').val(paper_length);
+                $('#paper_printed').val(paper_printed);
+                $('#paper_charged').val(paper_charged);
+                $('#curr_paper_length').text(paper_printed);
+                $('#start_paper_length').text(paper_charged);
+                $('#printer_com_port').val(printer_com_port);
+            }
+            function save_calls(){
+                printer_type = $('#printer_type').val();
+                printer_com_port = $('#printer_com_port').val();
+                paper_charged = $('#paper_charged').val();
+                paper_length = $('#paper_length').val();
+
+                kiosk.Call( TOOL_SAVE_CONFIG, 'printer_type', printer_type );
+                kiosk.Call( TOOL_SAVE_CONFIG, 'printer_com_port', printer_com_port );
+                kiosk.Call( TOOL_SAVE_CONFIG, 'paper_charged', paper_charged );
+                kiosk.Call( TOOL_SAVE_CONFIG, 'paper_length', paper_length );
+                kiosk.Call( TOOL_SAVE_CONFIG, 'save_to_local_database' );
+            }
+            function done(){
+                kiosk.Call(CMD_NEXT, PAGE_ENTER_CASSETTE_NUMBER);
+            }
+            function set_paper_start_length(){
+                paper_charged = paper_printed;
+                $('#paper_charged').val(paper_charged);
+            }
+            function hideMessage() {
+                document.getElementById("alert_bg").style.display="none";
+            }
+            function show_message() {
+                document.getElementById("alert_bg").style.display="block";
+            }
+            function CheckToNumber(input) {
+                input.value = input.value.replace(/[^\d]/g, '');
+                //input.value=input.value.replace(/[^\d\.]+/g,'');
+            };
+            function back_btn(){
+                save_calls();
+                kiosk.Call(CMD_PREV, PAGE_TOUCH);
+            }
+            function next_btn(){
+                save_calls();
+                done();
+            }
+        </script>
+        <style>
+            td{
+                padding-top: 60px;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="container">
+            <div id="nav_logo"><img src="images/logo/basata_logo2.png"/></div>
+            <div id="alert_bg">
+                <div id="popup_1">
+                    <img class="alert_img" src="images/gen/alert.png"><br/><br/>
+                    <div class="alert_msg_2">
+                        <h2>Do you want to change the roll paper?</h2>
+                    </div>
+                    <div class="nav_center_1">
+                        <button type="button" class="confirm nav_text_white" onclick="hideMessage();">Yes</button>
+                    </div>
+                    <div class="nav_center_2">
+                        <button type="button" class="no nav_text_white" onclick="kiosk.Call(CMD_NEXT, PAGE_ENTER_CASSETTE_NUMBER)">No</button>
+                    </div>
+                </div>
+            </div>
+            <div id="content_2">
+                    <h1>Please enter the roll paper length and "set" button.</h1>
+                    <table id="table">
+                        <tr>
+                            <td colspan="2">Current: <span id="curr_paper_length"></span> sm; Started: <span id="start_paper_length"></span> sm;</td><!-- Shu erni to'g'irlash kere -->
+                        </tr>
+                        <tr>
+                            <td class="Name">
+                                <span class="name_2">Type:</span>
+                            </td>
+                            <td>
+                                <select name="printer_type" id="printer_type" disabled="true">
+                                    <option value="0">Printer not used</option>
+                                    <option value="1">Custom TG2480H</option>
+                                    <option value="2">Cashino MP-532</option>
+                                    <option value="3">Custom VKP80 II</option>
+                                </select>
+                                <br />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="Name">
+                                <span class="name_2">Com port:</span>
+                            </td>
+                            <td>
+                                <select name="printer_com_port" id="printer_com_port" disabled="true">
+                                    <option value="0">Choose Printer com port</option>
+                                    <script>
+                                        for (var i=1; i<=30; i++) {
+                                            document.write('<option value="' + i + '">COM' + i + '</option>');
+                                        };
+                                    </script>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                          <td class="Name">
+                              <span class="name_2">Paper length (sm):</span>
+                          </td>
+                          <td>
+                              <input name="paper_length" class="keyboardInput" id="paper_length" size="20" maxlength="10" onkeypress = "CheckToNumber(this)" onchange="CheckToNumber(this)" />
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="Name"><span class="name_2">Paper charged (sm):</span></td>
+                          <td><input name="paper_charged" disabled="disabled" id="paper_charged" size="20" maxlength="10" onkeypress = "CheckToNumber(this)" onchange="CheckToNumber(this)" />
+                          <input id="sbt5" value="Set" type="submit" onclick="set_paper_start_length()" /></td>
+                        </tr>
+                    </table>
+                <div id="nav_buttons">
+                    <div class="nav_next">
+                        <button type="button" id="next" class="next nav_text" onclick="next_btn()">Next&nbsp;&nbsp;<img class="nav_img_right" src="images/nav/btn_next.png"></button>
+                    </div>
+                    <div class="nav_back">
+                        <button type="button" id="prev" class="back nav_text" onclick="back_btn()"><img class="nav_img" src="images/nav/btn_back.png">Back</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
